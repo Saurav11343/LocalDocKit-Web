@@ -1,0 +1,728 @@
+[
+  {
+    "slug": "image-convert",
+    "category": "image",
+    "h1": "Local Image Converter (JPG, PNG, WebP, AVIF, ICO & iPhone HEIC)",
+    "description": "Convert PNG, JPG, WebP, AVIF, ICO, and iPhone HEIC images locally with automatic EXIF/GPS privacy removal and batch ZIP download. Zero server uploads.",
+    "howToSteps": [
+      "Drop or paste (Ctrl+V) one or more PNG, JPG, WebP, AVIF, or iPhone HEIC photos onto the Canvas Stage.",
+      "Choose your Output Format and Quality slider (or optional Min–Max KB range) in the Right Inspector.",
+      "Compare Before/After sharpness live and click Download or Export All (.ZIP)."
+    ]
+  },
+  {
+    "slug": "resize-image",
+    "category": "image",
+    "h1": "Resize Image by Pixels, CM, MM or Inches & Exact KB Online Offline",
+    "description": "Resize photos by pixels, cm, mm, or inches with 300 DPI support, Cover/Pad fit modes, and exact Target-KB compression locally without uploading files.",
+    "howToSteps": [
+      "Drop or select an image in the Inspector or directly on the Canvas Artboard.",
+      "Pick a quick Exam/Passport Preset or enter Width, Height, Unit (px/cm/mm/in), DPI, and Fit Mode.",
+      "Optionally set Target Min–Max KB limits and download your crisp resized image."
+    ]
+  },
+  {
+    "slug": "crop-clean-watermark",
+    "category": "image",
+    "h1": "Crop, Deskew Scan, Signature B&W Clean & KYC Watermark Tool",
+    "description": "Crop, rotate, deskew camera scans, clean handwritten signatures to pure B&W, remove image backgrounds, and stamp KYC watermarks 100% locally.",
+    "howToSteps": [
+      "Upload or paste a photo, signature scan, or document photo onto the studio canvas.",
+      "Use Crop, 90° Rotate, Doc Deskew Scan, Signature B&W Clean, or On-Device Background Removal.",
+      "Optionally stamp a translucent KYC watermark and download cleanly with EXIF stripped."
+    ]
+  },
+  {
+    "slug": "blur-redact-id-card",
+    "category": "image",
+    "h1": "Join Front + Back ID Cards & Permanently Blur or Blackout Details",
+    "description": "Combine Front and Back ID photos on one page and permanently blur, pixelate, or blackout sensitive ID numbers before sharing KYC copies. Zero uploads.",
+    "howToSteps": [
+      "Drop Front and Back ID photos (up to 4) or a single sensitive screenshot.",
+      "Choose Vertical, Horizontal, or Grid layout and draw Blur, Pixelate, Blackout, or Whiteout boxes over sensitive fields.",
+      "Add an optional KYC watermark stamp and export flat JPG/PNG or send to Image → PDF."
+    ]
+  },
+  {
+    "slug": "page-collage-composer",
+    "category": "image",
+    "h1": "Freeform Multi-Layer Photo, Passport Sheet & PDF Page Composer",
+    "description": "Drag, resize, rotate, and layer photos, IDs, card boxes, text labels, and drawn signatures onto A4, Letter, or 4x6 sheets locally. Export PNG, JPG or PDF.",
+    "howToSteps": [
+      "Choose A4, US Letter, 4×6 Photo Sheet, or Square canvas format and paper backdrop.",
+      "Drop multiple photos onto the canvas or add Text Labels, Card Boxes, and drawn Signatures.",
+      "Drag, corner-resize, reorder layer depth (Ctrl+Z undo supported), and export PNG, JPG, or PDF."
+    ]
+  },
+  {
+    "slug": "image-to-pdf",
+    "category": "pdf",
+    "h1": "Local Image to PDF Converter — Combine JPG, PNG & HEIC Offline",
+    "description": "Combine JPG, PNG, WebP, and iPhone HEIC photos into one clean A4, US Letter, or Fit-Size PDF locally. Drag-and-drop page ordering with zero server uploads.",
+    "howToSteps": [
+      "Drop or select up to 10 (Pro: 100) JPG, PNG, WebP, or HEIC images.",
+      "Drag image cards to arrange exact PDF page order and pick A4, US Letter, or Fit Image Size.",
+      "Generate and scroll through all PDF pages right in the Canvas Stage before downloading."
+    ]
+  },
+  {
+    "slug": "pdf-to-images",
+    "category": "pdf",
+    "h1": "Local PDF to Image Converter — Export Pages to PNG, JPG & ZIP",
+    "description": "Export every page of a PDF into crisp PNG, JPG, or WebP images locally and download individually or as a ZIP bundle. Zero server uploads.",
+    "howToSteps": [
+      "Drop a PDF onto the Canvas Stage or Right Inspector.",
+      "Choose PNG, JPG, or WebP image format and crispness scale.",
+      "Export and download single page images or all pages together in one .ZIP archive."
+    ]
+  },
+  {
+    "slug": "merge-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Merger — Combine & Reorder PDF Pages Without Uploads",
+    "description": "Combine multiple PDF documents in exact drag-and-drop order locally on your browser or Android device. Zero server uploads or watermarks.",
+    "howToSteps": [
+      "Drop 2 or more PDF files onto the Studio Canvas or Inspector.",
+      "Drag PDF items to arrange the exact merge sequence.",
+      "Click Merge & Preview PDF and scroll through the combined output before saving."
+    ]
+  },
+  {
+    "slug": "split-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Splitter — Extract Page Ranges & Split Every N Pages",
+    "description": "Extract exact page ranges (e.g. 1-3, 5, 8-10) or split a PDF every N pages into individual files or a ZIP archive locally in your browser.",
+    "howToSteps": [
+      "Drop your multi-page PDF onto the Studio Canvas.",
+      "Choose Extract Range (e.g. 1-3, 6), Split Every N Pages, or All Pages.",
+      "Preview split outputs in the scrollable PDF viewer and download PDF or ZIP."
+    ]
+  },
+  {
+    "slug": "organize-watermark-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Organizer — Rotate, Delete Pages & Stamp Watermark",
+    "description": "Drag thumbnails to reorder PDF pages, rotate sideways scans, delete unwanted pages, and stamp diagonal KYC watermarks or page numbers locally.",
+    "howToSteps": [
+      "Drop a PDF to load visual thumbnails of every page.",
+      "Drag page cards to reorder, click Rotate 90°, or delete unwanted pages.",
+      "Optionally add a diagonal watermark or bottom page numbers and export."
+    ]
+  },
+  {
+    "slug": "sign-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Signer — Draw or Upload Handwritten Signature Offline",
+    "description": "Draw a smooth handwritten signature or upload a signature photo (white background auto-removed), drag and resize directly onto PDF pages locally.",
+    "howToSteps": [
+      "Drop your PDF and draw your signature or upload a signature photo (paper white auto-removed).",
+      "Drag and resize the signature box directly on the interactive PDF page stage.",
+      "Optionally stamp date text underneath or apply across all pages cleanly."
+    ]
+  },
+  {
+    "slug": "protect-unlock-metadata-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Lock (AES-256), Unlock & Hidden Metadata Cleaner",
+    "description": "Lock sensitive PDFs with AES-256 encryption, unlock authorized password PDFs, or strip hidden author/creator metadata tags locally in batches.",
+    "howToSteps": [
+      "Drop one or multiple PDFs onto the Studio Canvas.",
+      "Pick Metadata Cleaner, AES-256 Password Lock, or Unlock Known PDF.",
+      "Process locally in device memory and download single PDFs or a .ZIP batch."
+    ]
+  },
+  {
+    "slug": "redact-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Redactor — Blackout Text, SSNs & Numbers Permanently",
+    "description": "Draw blackout, whiteout, or blur boxes over sensitive PDF text, bank numbers, and SSNs—flattened into raster pages so hidden text cannot be copied.",
+    "howToSteps": [
+      "Drop a PDF onto the Studio Canvas to inspect page by page.",
+      "Select Blackout, Whiteout, Blur, or Pixelate and draw boxes over confidential details (Ctrl+Z undo supported).",
+      "Apply Redactions to permanently flatten protected pages and download."
+    ]
+  },
+  {
+    "slug": "crop-flatten-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Cropper & Fillable AcroForm Flattener (Zero Uploads)",
+    "description": "Visually drag crop handles to trim blank PDF borders across one or all pages, or lock fillable AcroForm fields and signatures into read-only PDFs.",
+    "howToSteps": [
+      "Drop your PDF onto the Studio Canvas.",
+      "Drag the interactive crop rectangle to frame content and apply to current or all pages.",
+      "Or use Flatten Forms to convert editable checkboxes and text inputs into permanent read-only content."
+    ]
+  },
+  {
+    "slug": "nup-pdf-print-sheet",
+    "category": "pdf",
+    "h1": "Local N-Up PDF Print Tool — 2 or 4 Pages per Sheet Offline",
+    "description": "Tile 2 or 4 PDF pages onto a single A4 or Letter handout sheet with crisp borders and margins locally—perfect for lecture slides and study notes.",
+    "howToSteps": [
+      "Drop any multi-page PDF onto the Studio Canvas.",
+      "Pick 2 Pages / Sheet or 4 Pages / Sheet, orientation, and thin page dividers.",
+      "Inspect stacked sheets in the scrollable PDF preview and save."
+    ]
+  },
+  {
+    "slug": "compare-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Compare — Line Text Diff & Visual Side-by-Side",
+    "description": "Spot contract edits and version changes fast by comparing two PDF files side-by-side visually with automatic added/removed text diffs completely offline.",
+    "howToSteps": [
+      "Select Document A (Original) and Document B (Revised) in the Right Inspector.",
+      "Review automatic green/red line-by-line additions and deletions.",
+      "Step through synchronized side-by-side page canvases to spot visual layout shifts."
+    ]
+  },
+  {
+    "slug": "ocr-pdf-image-to-text",
+    "category": "pdf",
+    "h1": "Local PDF OCR — Extract Text & Create Searchable PDFs Offline",
+    "description": "Extract editable text from scanned PDFs, receipts, and camera photos or export searchable text-layer PDFs using local Tesseract OCR. Zero cloud uploads.",
+    "howToSteps": [
+      "Drop a PDF or photo (receipt, book page, ID scan) onto the Studio Canvas.",
+      "Choose OCR language (English, Hindi, Spanish, French, German, Arabic) or extract digital PDF text.",
+      "Copy text in 1 click, download .TXT, or build a searchable overlay PDF."
+    ]
+  },
+  {
+    "slug": "compress-pdf",
+    "category": "pdf",
+    "h1": "Local PDF Compressor — Shrink PDF to Exact KB Without Uploads",
+    "description": "Reduce PDF file size locally with Low/Med/High presets, exact target-KB binary fitting (< 200 KB, < 1 MB), and Pro batch ZIP compression. Zero uploads.",
+    "howToSteps": [
+      "Drop one or multiple PDFs onto the Canvas Stage or Inspector.",
+      "Choose Low/Med/High quality or tap an Exam/Visa Target preset (e.g. Under 200 KB).",
+      "Inspect exact compressed KB savings in the scrollable preview and download PDF or .ZIP."
+    ]
+  },
+  {
+    "slug": "docx-markdown-to-pdf",
+    "category": "doc",
+    "h1": "Local Word (.DOCX), Markdown & TXT to Formatted PDF Converter",
+    "description": "Convert Microsoft Word .docx, Markdown (.md), and .txt documents into crisp A4/Letter PDFs preserving headings, bullet lists, and tables locally.",
+    "howToSteps": [
+      "Drop a .docx, .md, or .txt file onto the Canvas (or write/paste content directly).",
+      "Pick A4 or US Letter page size and adjust readable base font size.",
+      "Generate and scroll through all formatted PDF pages before downloading."
+    ]
+  },
+  {
+    "slug": "pdf-to-text",
+    "category": "doc",
+    "h1": "Extract Clean Editable Text (.TXT) from Any PDF Offline",
+    "description": "Pull clean, copy-ready plain text out of digital PDF files completely locally without uploading confidential documents to online converters.",
+    "howToSteps": [
+      "Drop a digital PDF onto the Studio Canvas.",
+      "Review extracted document copy in the Inspector editor.",
+      "Copy to clipboard in 1 click or download as a clean .TXT file."
+    ]
+  },
+  {
+    "slug": "xlsx-csv-json-converter",
+    "category": "excel",
+    "h1": "Convert Excel (.XLSX / .XLS), CSV & JSON Spreadsheets Locally",
+    "description": "Convert Excel workbooks, CSV sheets, and structured JSON arrays completely locally in browser memory with live table preview and zero uploads.",
+    "howToSteps": [
+      "Drop any .xlsx, .xls, or .csv spreadsheet onto the Canvas Stage.",
+      "Preview tabular rows and switch worksheet tabs cleanly.",
+      "Export to CSV, JSON, clean XLSX, or landscape Print PDF."
+    ]
+  },
+  {
+    "slug": "excel-to-pdf",
+    "category": "excel",
+    "h1": "Convert Excel (.XLSX) & CSV Spreadsheets to Landscape Print PDF",
+    "description": "Turn Excel (.xlsx/.xls) and CSV spreadsheets into cleanly aligned landscape PDF tables locally without uploading financial or payroll sheets.",
+    "howToSteps": [
+      "Drop your .xlsx or .csv workbook onto the Studio Canvas.",
+      "Optional: click Clean Empty Rows/Columns for tighter print formatting.",
+      "Click Export Sheet → PDF and inspect every page in the preview."
+    ]
+  },
+  {
+    "slug": "clean-spreadsheet",
+    "category": "excel",
+    "h1": "Clean Blank Rows & Empty Columns from Excel / CSV Spreadsheets",
+    "description": "Strip messy blank rows and trailing empty columns from CSV and XLSX exports in one click locally, then export crisp XLSX, CSV, JSON, or PDF.",
+    "howToSteps": [
+      "Drop your messy .xlsx or .csv file onto the Canvas.",
+      "Click Clean Empty Rows & Columns to trim empty grid noise.",
+      "Download cleaned CSV, XLSX, JSON, or formatted Print PDF."
+    ]
+  },
+  {
+    "slug": "pptx-to-pdf",
+    "category": "ppt",
+    "h1": "Convert PowerPoint (.PPTX) Slide Text & Notes to Handout PDF",
+    "description": "Read .pptx decks locally, extract slide text outlines and speaker handouts into A4/Letter PDFs, and preview pages without uploading presentations.",
+    "howToSteps": [
+      "Drop any PowerPoint (.pptx) presentation onto the Studio Canvas.",
+      "Review parsed slide titles and bullet text per slide.",
+      "Generate a clean handout PDF or tile slides with N-Up Print Sheet."
+    ]
+  },
+  {
+    "slug": "extract-pptx-images",
+    "category": "ppt",
+    "h1": "Extract All Embedded Photos & Graphics from PowerPoint (.PPTX)",
+    "description": "Pull original full-resolution images out of PowerPoint (.pptx) decks into a .ZIP bundle or combined PDF locally without uploading slides.",
+    "howToSteps": [
+      "Drop a .pptx presentation file onto the Studio Canvas.",
+      "Inspect all discovered slide media images right in the Canvas Stage.",
+      "Download individual graphics, export all as .ZIP, or combine into one PDF."
+    ]
+  },
+  {
+    "slug": "compress-pdf-to-200kb",
+    "category": "pdf",
+    "h1": "Compress PDF Under 200 KB Offline (Exam & Govt Portal Preset)",
+    "description": "Shrink PDFs strictly under 200 KB for job applications, SSC/UPSC/university portals & visa uploads locally. Binary search preserves max readability.",
+    "howToSteps": [
+      "Drop your scanned certificate, mark sheet, or combined application PDF onto the Canvas.",
+      "Target Max Size is pre-set to 200 KB—adjust if a different limit applies.",
+      "Click Compress & Preview PDF, zoom to confirm text legibility, and save."
+    ]
+  },
+  {
+    "slug": "compress-pdf-to-1mb",
+    "category": "pdf",
+    "h1": "Compress PDF Under 1 MB (1000 KB) Offline for Visa & Bank Portals",
+    "description": "Reduce multi-page PDF documents strictly under 1 MB (1000 KB) for immigration, visa, and banking portals completely offline in device memory.",
+    "howToSteps": [
+      "Drop your oversized PDF onto the Canvas Stage.",
+      "Target Max Size is pre-configured to 1000 KB (1 MB).",
+      "Run local compression and inspect every page in the scrollable preview before saving."
+    ]
+  },
+  {
+    "slug": "compress-pdf-without-uploading",
+    "category": "pdf",
+    "h1": "Compress PDF Without Uploading Files to Any Server (100% Offline)",
+    "description": "Looking for a PDF compressor that never uploads your confidential files? Shrink PDFs strictly inside your browser or Android app with 0 bytes transmitted.",
+    "howToSteps": [
+      "Optional: disconnect Wi-Fi to verify Airplane Mode works identically.",
+      "Drop any confidential PDF onto the Canvas and pick compression strength or target KB.",
+      "Verify clarity in the live viewer and download straight from browser memory."
+    ]
+  },
+  {
+    "slug": "passport-photo-resizer",
+    "category": "image",
+    "h1": "Passport Photo Size Resizer (3.5×4.5 cm, 300 DPI & 20–100 KB Offline)",
+    "description": "Resize passport photos to exact 3.5×4.5 cm (413×531 px at 300 DPI) within 20–100 KB locally, plus optional background removal to pure white or sky blue.",
+    "howToSteps": [
+      "Drop your portrait photo onto the Canvas Stage.",
+      "3.5×4.5 cm @ 300 DPI and 20–100 KB limits are pre-applied (adjust Cover/Pad or Passport White BG if needed).",
+      "Inspect crisp Live Before/After quality and download your passport JPG."
+    ]
+  },
+  {
+    "slug": "resize-photo-to-50kb",
+    "category": "image",
+    "h1": "Resize Exam / Application Photo to 20–50 KB (200×230 px) Locally",
+    "description": "Fit government job, college exam, and form photos strictly between 20 KB and 50 KB (200×230 px JPG) automatically offline with zero uploads.",
+    "howToSteps": [
+      "Drop or paste your photo onto the studio canvas.",
+      "Exam preset (200×230 px JPG, Min 20 KB – Max 50 KB) is pre-loaded in the Inspector.",
+      "Verify exact KB readout in Live Preview and download cleanly."
+    ]
+  },
+  {
+    "slug": "signature-resize-20kb",
+    "category": "image",
+    "h1": "Signature Resizer 10–20 KB + B&W Paper Cleanup Offline",
+    "description": "Clean handwritten signatures photographed on paper to crisp black ink on pure white and compress strictly between 10 KB and 20 KB locally.",
+    "howToSteps": [
+      "Drop a photo of your signature on white paper onto the Canvas.",
+      "Toggle Signature B&W Scan and crop tightly around your ink.",
+      "Confirm 10–20 KB target size in the live output box and download."
+    ]
+  },
+  {
+    "slug": "heic-to-jpg",
+    "category": "image",
+    "h1": "Convert iPhone HEIC Photos to JPG Locally (No Cloud Uploads)",
+    "description": "Convert Apple iPhone .HEIC and .HEIF photos to universal JPG offline while automatically stripping private GPS location metadata. Batch ZIP supported.",
+    "howToSteps": [
+      "Drop one or multiple .heic / .heif photos onto the Studio Canvas.",
+      "Keep JPG selected (or customize quality / Target KB).",
+      "Download crisp converted JPGs with EXIF GPS data automatically removed."
+    ]
+  },
+  {
+    "slug": "png-to-ico-favicon",
+    "category": "image",
+    "h1": "Convert PNG / SVG / JPG to Multi-Size .ICO Favicon Locally",
+    "description": "Generate crisp multi-resolution Windows & browser .ico favicons containing 16×16, 32×32, and 48×48 PNG icon frames directly in your browser.",
+    "howToSteps": [
+      "Drop your square logo PNG or JPG onto the Canvas.",
+      "Output Format is pre-set to ICO (Favicon 16/32/48 px).",
+      "Inspect crisp scaling and download your ready-to-deploy .ico file."
+    ]
+  },
+  {
+    "slug": "remove-exif-gps-data",
+    "category": "image",
+    "h1": "Inspect & Strip Hidden EXIF Camera & GPS Location Tags Offline",
+    "description": "Check whether your photos expose exact GPS coordinates, phone model, or timestamps—then scrub all EXIF metadata cleanly offline before sharing.",
+    "howToSteps": [
+      "Drop any camera photo to scan embedded EXIF & GPS tags locally.",
+      "Review detected location coordinates or device model tags in the Privacy Alert.",
+      "Download the freshly encoded output image with 100% EXIF stripped."
+    ]
+  },
+  {
+    "slug": "remove-image-background-offline",
+    "category": "image",
+    "h1": "Remove Image Background & Swap Passport White/Blue Offline",
+    "description": "Erase studio backgrounds to transparent PNG or crisp Passport White / Blue locally using WebAssembly ONNX neural segmentation or local studio matting.",
+    "howToSteps": [
+      "Drop your portrait or sticker photo onto BG Remover & Frames.",
+      "Click Transparent PNG, Passport White, or Passport Blue under On-Device Background Cutout.",
+      "Optional: load an exported quantized .onnx weights file once to cache neural segmentation in IndexedDB."
+    ]
+  },
+  {
+    "slug": "deskew-scanned-document",
+    "category": "image",
+    "h1": "Auto Document Scanner — 4-Corner Perspective Deskew & Glare Clean",
+    "description": "Straighten tilted phone photos of paper documents with 4-corner perspective warping and uneven shadow/glare normalization locally before OCR or PDF.",
+    "howToSteps": [
+      "Drop a camera photo of a document onto Doc Perspective Scan.",
+      "Click 'Adjust 4-Corner Perspective Crop' and drag the 4 corner handles onto the paper edges.",
+      "Pick Clean Paper Color or Crisp B&W Scan and send straight to Image → PDF or OCR."
+    ]
+  },
+  {
+    "slug": "join-front-back-id-card",
+    "category": "image",
+    "h1": "Join Front and Back of Aadhaar, PAN or Driver's License Offline",
+    "description": "Place front and back ID card photos vertically or side-by-side onto a single printable image or PDF, plus optional blur redaction and KYC watermark.",
+    "howToSteps": [
+      "Drop Front and Back ID photos onto the Canvas Stage.",
+      "Pick Vertical, Horizontal, or Grid layout with clean rounded corners and spacing.",
+      "Optionally blur ID digits, stamp 'FOR KYC ONLY', and export JPG/PNG or A4 PDF."
+    ]
+  },
+  {
+    "slug": "merge-pdf-offline",
+    "category": "pdf",
+    "h1": "Merge PDF Files Offline — Zero Server Uploads & Exact Page Order",
+    "description": "Combine multiple sensitive PDFs strictly inside your browser or Android app—no account, no size cap upload limits, and instant scrollable page preview.",
+    "howToSteps": [
+      "Drop 2 or more PDFs onto the Studio Canvas.",
+      "Drag items to set exact merge sequence.",
+      "Merge locally, inspect pages in scrollable PDF preview, and save."
+    ]
+  },
+  {
+    "slug": "ocr-scanned-pdf-offline",
+    "category": "pdf",
+    "h1": "OCR Scanned PDFs Offline — Make Scanned Docs Searchable & Editable",
+    "description": "Run local Tesseract OCR on multi-page scanned PDFs and camera photos to copy editable text or save searchable overlay PDFs without cloud uploads.",
+    "howToSteps": [
+      "Drop your scanned PDF or photo onto the Studio Canvas.",
+      "Select document language and click Run Local OCR.",
+      "Copy recognized text, download .TXT, or save a Searchable PDF."
+    ]
+  },
+  {
+    "slug": "mobile-document-scanner",
+    "category": "pdf",
+    "h1": "Mobile Page Scanner — Scan Documents to PDF or Image Offline",
+    "description": "Scan receipts, notes, books, and IDs using your phone camera locally. Auto-detect paper edges, clean shadows, and export clean Scan Copy JPG or A4 PDF with zero uploads.",
+    "howToSteps": [
+      "Tap Take Camera Photo or Live Viewfinder on your phone (or upload a tilted photo).",
+      "Adjust the auto-detected 4 corner handles and pick Clean Color or Photocopy B&W.",
+      "Build a multi-page stack and export as A4 Scan PDF or Clean Scan Images (.ZIP)."
+    ]
+  },
+  {
+    "slug": "fill-annotate-pdf-offline",
+    "category": "pdf",
+    "h1": "Fill PDF Forms & Annotate Offline — Text, Checkmarks & Highlights",
+    "description": "Type form text, place checkmarks, draw highlight strips, and outline boxes on static or scanned PDFs strictly inside your browser or Android device.",
+    "howToSteps": [
+      "Open your PDF in Fill Form & Annotate PDF.",
+      "Pick Text, Tick ✓, Cross ✗, Highlight, or Box and tap anywhere on the page.",
+      "Drag corners to resize cleanly and export your flat annotated PDF offline."
+    ]
+  },
+  {
+    "slug": "offline-zip-extractor-creator",
+    "category": "doc",
+    "h1": "Offline ZIP Creator & Extractor — Inspect & Unpack ZIP Locally",
+    "description": "Bundle photos and PDFs into compressed .ZIP archives or inspect and extract files from .ZIP bundles offline and route directly to PDF/Image tools.",
+    "howToSteps": [
+      "Choose Create ZIP Archive or Inspect / Extract .ZIP.",
+      "Add documents or drop an existing .zip file.",
+      "Download your packed bundle or extract and open files right inside LocalDocKit."
+    ]
+  },
+  {
+    "slug": "pdf-converter",
+    "category": "pdf",
+    "h1": "Local PDF Converter — PDF to Word (DOCX), Excel (XLSX), CSV & Markdown",
+    "description": "Local PDF converter running 100% in your browser: convert PDF to Word (.DOCX), Excel (.XLSX), CSV, HTML, Markdown, JSON, or PNG with built-in offline OCR fallback and zero server uploads.",
+    "howToSteps": [
+      "Select or drop a PDF onto the PDF Converter studio.",
+      "Pick your target format (Word .DOCX, Excel .XLSX, CSV, Markdown, HTML, JSON, or PNG Images).",
+      "Inspect the converted preview locally and Download or share directly."
+    ]
+  },
+  {
+    "slug": "us-passport-photo-2x2",
+    "category": "image",
+    "h1": "Free 2×2 Inch US Passport Photo Maker (600×600 px @ 300 DPI)",
+    "description": "Crop, resize, and format 2×2 inch (600×600 px at 300 DPI) US Passport photos and 4×6 print sheets cleanly in your browser with automatic EXIF removal and zero uploads.",
+    "howToSteps": [
+      "Upload or drop a well-lit front-facing portrait onto the studio canvas.",
+      "Pick the 1-click US Passport Photo (2×2 in) preset in Controls — automatically configures 600×600 px @ 300 DPI and ≤ 240 KB.",
+      "Optionally replace busy backgrounds with pure white and export your JPEG or 4×6 print sheet."
+    ]
+  },
+  {
+    "slug": "us-visa-ds160-photo-resizer",
+    "category": "image",
+    "h1": "US Visa DS-160 & Green Card DV Lottery Photo Resizer (600×600 px, ≤ 240 KB)",
+    "description": "Resize US Visa DS-160 and Diversity Visa DV Lottery photos to exact 600×600 px JPEG strictly under 240 KB with white background cleanup and zero uploads.",
+    "howToSteps": [
+      "Select your portrait photo inside the Studio Canvas.",
+      "Click the US DS-160 / DV Lottery Visa Photo preset (600×600 px JPEG under 240 KB).",
+      "Inspect crisp face sharpness in Before/After preview and download your compliant JPEG."
+    ]
+  },
+  {
+    "slug": "uscis-pdf-compressor",
+    "category": "pdf",
+    "h1": "USCIS Immigration & Green Card PDF Compressor (Under 6 MB / 12 MB)",
+    "description": "Shrink bulky USCIS immigration, I-130, I-485, RFE, and tax return PDFs cleanly under 6 MB or 12 MB strictly inside your browser—zero server uploads of sensitive records.",
+    "howToSteps": [
+      "Drop your multi-page scanned USCIS packet onto Compress PDF.",
+      "Select the USCIS Immigration / Green Card PDF (≤ 6 MB) preset or enter any custom KB cap.",
+      "Choose Keep Text Selectable (Hybrid) or Deep Page Shrink and verify every page in preview before saving."
+    ]
+  },
+  {
+    "slug": "compress-pdf-under-2mb",
+    "category": "pdf",
+    "h1": "Compress PDF Under 2 MB Offline — Fast & Sharp Size Fitter",
+    "description": "Reduce any PDF below 2 MB cleanly on your device for Indeed/LinkedIn resumes, DMV uploads, rental applications, and federal court PACER filings.",
+    "howToSteps": [
+      "Open or drop your oversized PDF file onto the stage.",
+      "Click the US Resume / Job Portal / Court PDF (< 2 MB) button or preset.",
+      "Check crisp page clarity in the scrollable PDF Preview and download cleanly."
+    ]
+  },
+  {
+    "slug": "compress-pdf-under-5mb",
+    "category": "pdf",
+    "h1": "Compress PDF Under 5 MB Offline — Ideal for Tax, Mortgage & Healthcare",
+    "description": "Shrink large multi-page PDFs below 5 MB cleanly inside your browser for IRS tax transcripts, mortgage underwriters, insurance claims, and banking portals.",
+    "howToSteps": [
+      "Drop your multi-page bank statement, tax PDF, or closing packet.",
+      "Pick the IRS Tax / Mortgage / Bank Upload PDF (< 5 MB) preset.",
+      "Preview every page locally and save your compact PDF immediately."
+    ]
+  },
+  {
+    "slug": "us-letter-pdf-converter",
+    "category": "doc",
+    "h1": "Convert Word DOCX, Markdown & Text to US Letter (8.5×11 in) PDF",
+    "description": "Convert Word .DOCX resumes, invoices, contracts, and Markdown cleanly to crisp printable US Letter (8.5×11 inch) or A4 PDFs completely offline.",
+    "howToSteps": [
+      "Open a Word (.docx), Markdown (.md), HTML, or text file (or type directly).",
+      "Choose US Letter (8.5×11 in) paper sizing inside Controls.",
+      "Preview pagination locally and export your vector-sharp PDF."
+    ]
+  },
+  {
+    "slug": "redact-ssn-tax-pdf-offline",
+    "category": "pdf",
+    "h1": "Permanently Redact SSN, EIN, Bank Account & PII in PDFs Locally",
+    "description": "Auto-detect or manually blackout Social Security Numbers (SSN), EINs, emails, and bank digits on W-2, 1099, and loan PDFs permanently—zero server uploads.",
+    "howToSteps": [
+      "Drop your W-2, 1099, paystub, or application PDF onto Redact PDF.",
+      "Drag blackout boxes over SSNs, account numbers, or addresses (or click Emails / Phones auto-find).",
+      "Export a permanently flattened PDF and verify no underlying text can be highlighted."
+    ]
+  },
+  {
+    "slug": "sign-pdf-w9-lease-contract",
+    "category": "pdf",
+    "h1": "Sign W-9, NDA, Apartment Lease & Tax PDFs Without Cloud Uploads",
+    "description": "Draw, type, or upload a clean signature, date stamp, or initials onto W-9 forms, vendor agreements, and rental leases privately right in your browser.",
+    "howToSteps": [
+      "Open any W-9, lease, offer letter, or PDF contract on the canvas.",
+      "Draw your crisp ink signature or upload an already-cleaned signature image.",
+      "Drag & resize precisely on the signature line and download instantly."
+    ]
+  },
+  {
+    "slug": "compress-image-without-losing-quality",
+    "category": "image",
+    "h1": "Smart Image Compressor — Reduce MB to KB Without Losing Sharpness",
+    "description": "Shrink large phone photos from MBs down to 200 KB, 100 KB, or 50 KB without ugly JPEG blockiness using perceptual quality-first auto-scaling locally.",
+    "howToSteps": [
+      "Drop your JPG, PNG, WebP, or iPhone HEIC photo onto the Canvas Stage.",
+      "Enter a Max KB limit (e.g. 150 KB or 300 KB) and keep Preserve Sharpness enabled.",
+      "Inspect crisp edges live in the Before/After comparison slider and download cleanly."
+    ]
+  },
+  {
+    "slug": "resize-image-to-100kb",
+    "category": "image",
+    "h1": "Resize Image Under 100 KB Online Offline With Crisp Quality",
+    "description": "Shrink portraits, product shots, and ID scans strictly under 100 KB locally with progressive high-clarity resampling and zero uploads.",
+    "howToSteps": [
+      "Upload or paste your image onto the studio stage.",
+      "Max KB is pre-filled at 100 KB with Preserve Sharpness enabled.",
+      "Compare Before/After clarity and click Download cleanly."
+    ]
+  },
+  {
+    "slug": "iphone-heic-to-jpg-offline",
+    "category": "image",
+    "h1": "Convert iPhone HEIC Photos to JPG Privately on Windows, Mac & Android",
+    "description": "Convert Apple iPhone .HEIC and .HEIF photos to compatible JPG or PNG locally in batches with automatic GPS location privacy removal.",
+    "howToSteps": [
+      "Drop one or multiple .HEIC / .HEIF photos onto Image Convert.",
+      "Output Format defaults to high-compatibility JPG (or choose PNG/WebP).",
+      "Download crisp converted photos or export a single ZIP bundle."
+    ]
+  },
+  {
+    "slug": "private-zero-upload-pdf-studio",
+    "category": "pdf",
+    "h1": "Private Zero-Upload PDF Studio for Healthcare, Legal & Tax Paperwork",
+    "description": "Merge, compress, sign, OCR, and redact sensitive patient packets, tax forms, and legal briefs strictly inside your local browser with 0 bytes transmitted.",
+    "howToSteps": [
+      "Open any PDF merge, redact, sign, OCR, or compression tool in LocalDocKit.",
+      "Drop confidential client or personal PDFs directly into local RAM.",
+      "Download finished files cleanly — verify 0 file uploads in browser DevTools Network tab anytime."
+    ]
+  },
+  {
+    "slug": "uk-schengen-passport-photo-35x45mm",
+    "category": "image",
+    "h1": "UK, Europe Schengen & Australia Passport Photo Maker (35×45 mm @ 300 DPI)",
+    "description": "Resize any photo to official 35×45 mm (413×531 px at 300 DPI) for UK HMPO, EU Schengen Visa, Germany, France, Singapore, and Australia passport applications offline.",
+    "howToSteps": [
+      "Upload or capture a clear front-facing portrait on LocalDocKit.",
+      "Select UK / EU Schengen / AU Passport (35×45 mm) preset — pre-set to 413×531 px @ 300 DPI.",
+      "Adjust crop if needed and download a clean EXIF-stripped JPG ready for portal upload."
+    ]
+  },
+  {
+    "slug": "canada-passport-photo-50x70mm",
+    "category": "image",
+    "h1": "Canada Passport & PR Card Photo Resizer (50×70 mm Offline)",
+    "description": "Resize and crop photos to official Canadian 50×70 mm (2×2.75 in, 591×827 px @ 300 DPI) specifications for Canada Passports and IRCC Permanent Resident portals locally.",
+    "howToSteps": [
+      "Drop your portrait photo into Image Resize Studio.",
+      "Use the pre-selected Canada Passport (50×70 mm) preset at 300 DPI.",
+      "Download crisp EXIF-free JPG under 1 MB for digital IRCC upload or 4×6 print sheets."
+    ]
+  },
+  {
+    "slug": "australia-canada-china-visa-photo-resizer",
+    "category": "image",
+    "h1": "China Visa (33×48 mm), Japan, Singapore & Global Visa Photo Resizer",
+    "description": "Format visa and ID photos to exact international millimeter standards including China Visa 33×48 mm (40–120 KB), Japan 35×45 mm, Singapore ICA, UAE & UK offline.",
+    "howToSteps": [
+      "Open your portrait image privately inside Browser RAM.",
+      "Choose China Visa (33×48 mm), UK/EU/Japan (35×45 mm), Canada (50×70 mm), or US (2×2 in).",
+      "Download your embassy-compliant JPG with zero server uploads."
+    ]
+  },
+  {
+    "slug": "india-upsc-ssc-pan-photo-signature",
+    "category": "image",
+    "h1": "India UPSC, SSC, NEET, JEE & PAN Card Photo + 20 KB Signature Resizer",
+    "description": "Resize India exam & govt portal photos (UPSC, SSC, NTA NEET/JEE, NSDL/UTI PAN Card) strictly to 20–50 KB / 350×450 px and clean signatures to 10–20 KB offline.",
+    "howToSteps": [
+      "Upload your passport photo or white-paper signature scan.",
+      "Select UPSC / SSC / NEET Photo, PAN Card Photo (3.5×2.5 cm), or Signature Scan (10–20 KB).",
+      "Turn on B&W Signature Scan Clean for pen signatures if needed and download."
+    ]
+  },
+  {
+    "slug": "a4-to-us-letter-pdf-converter",
+    "category": "pdf",
+    "h1": "Resize A4 to US Letter (or Letter to A4) PDF Pages Locally Offline",
+    "description": "Standardize international ISO A4 (210×297 mm) and North American US Letter (8.5×11 in) PDF pages cleanly offline without cutting off text or margins.",
+    "howToSteps": [
+      "Drop your mixed-size PDF into Organize & Page Size Studio.",
+      "Select Normalize Page Size (A4 or US Letter) and optionally reorder or rotate pages.",
+      "Preview every page visually and download your standardized PDF."
+    ]
+  },
+  {
+    "slug": "change-image-aspect-ratio-online",
+    "category": "image",
+    "h1": "Change Image Aspect Ratio Online (16:9, 9:16, 4:5, 4:3, 3:2, 1:1, 21:9)",
+    "description": "Convert images cleanly between 16:9, 9:16, 4:5, 4:3, 3:2, 1:1, and 21:9 aspect ratios locally. Use Pad/Fit with custom background colors or smart Cover fill with zero uploads.",
+    "howToSteps": [
+      "Upload or paste any image (JPG, PNG, WebP, HEIC).",
+      "Pick an aspect ratio preset (4:5, 16:9, 9:16, 4:3, 3:2, 1:1, 21:9) or custom width × height.",
+      "Choose Pad/Fit (adds clean canvas margin) or Cover (fills frame cleanly) and download."
+    ]
+  },
+  {
+    "slug": "instagram-4x5-1080x1350-reels-resizer",
+    "category": "image",
+    "h1": "Instagram 4:5 (1080×1350), Square 1:1 & Reels 9:16 Photo Resizer",
+    "description": "Resize photos cleanly to Instagram's sharpest 4:5 feed ratio (1080×1350 px), 1:1 carousel square (1080×1080), or 9:16 Reels cover (1080×1920) offline with zero quality loss.",
+    "howToSteps": [
+      "Open your photo or carousel batch locally in Image Resize.",
+      "Choose Instagram Portrait Feed (4:5), Square (1:1), or Story/Reel (9:16).",
+      "Pick Pad/Fit borders or Cover fill and download ready-to-post images."
+    ]
+  },
+  {
+    "slug": "youtube-thumbnail-16x9-resizer-under-2mb",
+    "category": "image",
+    "h1": "YouTube Thumbnail 16:9 Resizer (1280×720 Strictly Under 2 MB)",
+    "description": "Resize and compress 4K/PNG thumbnails cleanly to 1280×720 px (16:9) strictly under YouTube Studio's 2 MB upload limit while keeping text sharp offline.",
+    "howToSteps": [
+      "Drop your thumbnail design onto Image Resize.",
+      "Pre-loaded YouTube Thumbnail (16:9) targets 1280×720 px under 1.8 MB.",
+      "Preview live output size & crispness and click Download."
+    ]
+  },
+  {
+    "slug": "passport-photo-sheet-maker",
+    "category": "image",
+    "h1": "Passport & ID Photo Print Sheet Maker (4×6 & A4 @ 300 DPI)",
+    "description": "Tile 4, 6, 8, or 12 passport photos automatically onto 300 DPI 4×6 or A4 printable JPG & PDF sheets with dashed or corner trim marks locally.",
+    "howToSteps": [
+      "Upload one photo to fill every slot or mix multiple applicant photos evenly.",
+      "Pick a 4×6 (4/6/8-up) or A4 (8/12-up) layout and dashed, corner-mark, or clean borders.",
+      "Inspect the live sheet preview and download high-res 300 DPI JPG or Actual-Size Print PDF."
+    ]
+  },
+  {
+    "slug": "pdf-to-word",
+    "category": "doc",
+    "h1": "Local PDF to Word Converter (.DOCX) — Offline & Zero Upload",
+    "description": "Convert PDF to editable Microsoft Word (.DOCX) locally inside your browser without uploading private contracts, resumes, or bank statements.",
+    "howToSteps": [
+      "Drop your PDF document onto the LocalDocKit PDF to Word converter canvas.",
+      "Choose Word Doc (.DOCX) and optionally filter pages or enable Offline OCR.",
+      "Click Convert and download your clean editable .DOCX file with zero server uploads."
+    ]
+  },
+  {
+    "slug": "pdf-to-excel",
+    "category": "doc",
+    "h1": "Local PDF to Excel (.XLSX & CSV) Converter — No Upload",
+    "description": "Extract financial tables and statements from PDF into Excel (.XLSX) or CSV spreadsheets locally inside your browser with zero uploads.",
+    "howToSteps": [
+      "Drop your invoice or statement PDF onto the LocalDocKit PDF to Excel studio.",
+      "Select Excel Sheet (.XLSX) or CSV Table (.CSV) and inspect detected rows.",
+      "Export your cleaned spreadsheet locally with zero confidential data leaving your device."
+    ]
+  }
+]

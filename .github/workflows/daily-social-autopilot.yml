@@ -1,0 +1,158 @@
+name: Daily Social Autopilot (Instagram & LinkedIn)
+
+on:
+  schedule:
+    # Slot 1 — India / APAC Morning (09:00 AM IST / 11:30 AM SGT)
+    - cron: '30 3 * * *'
+    # Slot 2 — UK / Europe Workday (10:30 AM GMT / 11:30 AM CET / 04:00 PM IST) — +7h
+    - cron: '30 10 * * *'
+    # Slot 3 — US / Americas Morning (11:30 AM EST / 08:30 AM PST / 10:00 PM IST) — +6h
+    - cron: '30 16 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Timezone slot (auto, 1=APAC, 2=EMEA, 3=Americas)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - '1'
+          - '2'
+          - '3'
+      slug:
+        description: 'Optional tool slug override (e.g. compress-pdf-to-200kb)'
+        required: false
+        default: ''
+        type: string
+      platform:
+        description: 'Target platforms'
+        required: false
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - instagram
+          - linkedin
+      dry_run:
+        description: 'Generate image & preview copy without publishing live'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: social-autopilot
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright Chromium for 1080x1350 card rendering
+        working-directory: social
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-save @playwright/test
+          npx playwright install chromium --with-deps
+
+      - name: Generate daily 1080x1350 image & platform copy
+        id: gen
+        working-directory: social
+        run: |
+          SLOT="${{ github.event.inputs.slot || 'auto' }}"
+          SLUG="${{ github.event.inputs.slug || '' }}"
+          node generate-social-post.mjs --slot="${SLOT}" --slug="${SLUG}" --out-dir=out
+          IMG_FILE=$(node -e "const m=require('./out/post.json'); console.log(m.imageFilename);")
+          echo "image_filename=${IMG_FILE}" >> "$GITHUB_OUTPUT"
+          cat out/post.json
+
+      - name: Publish clean 1-commit image snapshot to social-cdn branch for HTTPS hosting
+        id: cdn
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          IMG_FILE="${{ steps.gen.outputs.image_filename }}"
+          mkdir -p /tmp/social-cdn
+          cp "social/out/${IMG_FILE}" "/tmp/social-cdn/${IMG_FILE}"
+          cp "social/out/post.json" "/tmp/social-cdn/latest-post.json"
+          cd /tmp/social-cdn
+          git init -q
+          git config user.name "localdockit-autopilot[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b social-cdn
+          git add "${IMG_FILE}" latest-post.json
+          git commit -q -m "social-cdn: ${IMG_FILE}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" social-cdn:social-cdn
+
+          IMAGE_URL="https://raw.githubusercontent.com/${{ github.repository }}/social-cdn/${IMG_FILE}"
+          echo "image_url=${IMAGE_URL}" >> "$GITHUB_OUTPUT"
+
+          # Wait briefly until GitHub Raw CDN returns 200 OK + image/jpeg
+          for i in $(seq 1 10); do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "${IMAGE_URL}")
+            echo "CDN probe #${i}: ${IMAGE_URL} -> HTTP ${code}"
+            if [ "${code}" = "200" ]; then
+              break
+            fi
+            sleep 3
+          done
+
+      - name: Publish to Instagram & LinkedIn
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_VERSION: ${{ vars.IG_GRAPH_VERSION || 'v21.0' }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          LINKEDIN_TOKEN_ISSUED_AT: ${{ vars.LINKEDIN_TOKEN_ISSUED_AT }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+        run: |
+          PLATFORM="${{ github.event.inputs.platform || 'both' }}"
+          DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
+          IMAGE_URL="${{ steps.cdn.outputs.image_url }}"
+          if [ "${DRY_RUN}" = "true" ]; then
+            node social/publish-social.mjs --meta=social/out/post.json --platform="${PLATFORM}" --dry-run=true
+          else
+            node social/publish-social.mjs --meta=social/out/post.json --image-url="${IMAGE_URL}" --platform="${PLATFORM}"
+          fi
+
+      - name: Open issue alert if LinkedIn 60-day token nears expiration
+        if: always() && vars.LINKEDIN_TOKEN_ISSUED_AT != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINKEDIN_TOKEN_ISSUED_AT: ${{ vars.LINKEDIN_TOKEN_ISSUED_AT }}
+        run: |
+          STATUS=$(node -e "
+            import('./social/publish-social.mjs').then(({ checkLinkedInTokenAge }) => {
+              console.log(JSON.stringify(checkLinkedInTokenAge(process.env.LINKEDIN_TOKEN_ISSUED_AT)));
+            });
+          ")
+          SHOULD_WARN=$(node -e "console.log(JSON.parse(process.argv[1]).shouldWarn ? 'true' : 'false')" "$STATUS")
+          DAYS_LEFT=$(node -e "console.log(JSON.parse(process.argv[1]).daysRemaining ?? '')" "$STATUS")
+          if [ "$SHOULD_WARN" = "true" ]; then
+            EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "Refresh 60-Day LinkedIn API Token in:title" --json number --jq '.[0].number // empty')
+            BODY="Your free self-serve LinkedIn OAuth token (\`LINKEDIN_ACCESS_TOKEN\`) has **${DAYS_LEFT} day(s)** remaining before 60-day expiry. Re-authorize your app via LinkedIn OAuth, update the \`LINKEDIN_ACCESS_TOKEN\` secret and \`LINKEDIN_TOKEN_ISSUED_AT\` variable, and close this issue."
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "$BODY"
+            else
+              gh issue create --repo "${{ github.repository }}" --title "[Action Needed] Refresh 60-Day LinkedIn API Token" --body "$BODY"
+            fi
+          fi
+
+      - name: Upload generated image & post metadata artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-social-post-slot-${{ github.event.inputs.slot || 'auto' }}
+          path: social/out/
+          retention-days: 7
