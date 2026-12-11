@@ -40,31 +40,77 @@ async function parseJsonSafe(res) {
   }
 }
 
+export function resolveInstagramGraphHost(accessToken, explicitHost = '') {
+  const cleanHost = String(explicitHost || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '');
+  if (cleanHost && cleanHost !== 'auto') return cleanHost;
+  return /^IG[A-Z0-9]/.test(String(accessToken || '').trim())
+    ? 'graph.instagram.com'
+    : 'graph.facebook.com';
+}
+
+export async function resolveInstagramUserId({
+  accessToken,
+  explicitUserId = '',
+  graphHost = resolveInstagramGraphHost(accessToken),
+  graphVersion = 'v21.0',
+  fetchImpl = fetch,
+}) {
+  const trimmed = String(explicitUserId || '').trim();
+  if (trimmed && trimmed.toLowerCase() !== 'me') return trimmed;
+
+  if (graphHost === 'graph.instagram.com') {
+    const meUrl = `https://graph.instagram.com/${graphVersion}/me?fields=user_id,username&access_token=${encodeURIComponent(accessToken)}`;
+    const res = await fetchImpl(meUrl, { method: 'GET' });
+    const data = await parseJsonSafe(res);
+    const resolved = data?.user_id || data?.id;
+    if (res.ok && resolved) return String(resolved);
+    throw new Error(
+      `Unable to resolve Instagram User ID from graph.instagram.com/me (${res.status}): ${JSON.stringify(data)}`,
+    );
+  }
+
+  throw new Error('Missing IG_USER_ID (numeric Instagram Business Account ID).');
+}
+
 export async function publishToInstagram({
   accessToken,
-  igUserId,
+  igUserId = '',
   imageUrl,
   caption,
   graphVersion = 'v21.0',
+  graphHost = '',
   pollIntervalMs = 2500,
   maxPolls = 12,
   fetchImpl = fetch,
 }) {
-  if (!accessToken || !igUserId) {
-    throw new Error('Missing IG_ACCESS_TOKEN or IG_USER_ID.');
+  const cleanToken = String(accessToken || '').trim();
+  if (!cleanToken) {
+    throw new Error('Missing IG_ACCESS_TOKEN.');
   }
   if (!imageUrl || !/^https:\/\//i.test(imageUrl)) {
     throw new Error(`Instagram image_url must be a public HTTPS URL. Got: ${imageUrl}`);
   }
 
-  const base = `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(igUserId)}`;
+  const host = resolveInstagramGraphHost(cleanToken, graphHost);
+  const resolvedUserId = await resolveInstagramUserId({
+    accessToken: cleanToken,
+    explicitUserId: igUserId,
+    graphHost: host,
+    graphVersion,
+    fetchImpl,
+  });
+
+  const base = `https://${host}/${graphVersion}/${encodeURIComponent(resolvedUserId)}`;
   const createRes = await fetchImpl(`${base}/media`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       image_url: imageUrl,
       caption,
-      access_token: accessToken,
+      access_token: cleanToken,
     }).toString(),
   });
   const createData = await parseJsonSafe(createRes);
@@ -75,7 +121,7 @@ export async function publishToInstagram({
 
   const creationId = String(createData.id);
   for (let i = 0; i < maxPolls; i++) {
-    const statusUrl = `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(creationId)}?fields=status_code,status&access_token=${encodeURIComponent(accessToken)}`;
+    const statusUrl = `https://${host}/${graphVersion}/${encodeURIComponent(creationId)}?fields=status_code,status&access_token=${encodeURIComponent(cleanToken)}`;
     const statusRes = await fetchImpl(statusUrl, { method: 'GET' });
     const statusData = await parseJsonSafe(statusRes);
     const code = statusData?.status_code;
@@ -93,7 +139,7 @@ export async function publishToInstagram({
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       creation_id: creationId,
-      access_token: accessToken,
+      access_token: cleanToken,
     }).toString(),
   });
   const publishData = await parseJsonSafe(publishRes);
@@ -254,6 +300,7 @@ function parseArgs(argv) {
     imageUrl: '',
     platform: 'both',
     dryRun: false,
+    requireConfigured: false,
   };
   for (const raw of argv) {
     if (!raw.startsWith('--')) continue;
@@ -263,6 +310,7 @@ function parseArgs(argv) {
     else if (key === 'image-url') args.imageUrl = val;
     else if (key === 'platform') args.platform = (val || 'both').toLowerCase();
     else if (key === 'dry-run') args.dryRun = val !== 'false';
+    else if (key === 'require-configured') args.requireConfigured = val !== 'false';
   }
   return args;
 }
@@ -301,10 +349,26 @@ async function main() {
   const errors = [];
 
   if (wantIg) {
-    const igToken = process.env.IG_ACCESS_TOKEN || '';
-    const igUserId = process.env.IG_USER_ID || '';
-    if (!igToken || !igUserId) {
-      console.log('[SOCIAL] Skipping Instagram: IG_ACCESS_TOKEN or IG_USER_ID secret not configured yet.');
+    const igToken = (process.env.IG_ACCESS_TOKEN || '').trim();
+    const igUserId = (process.env.IG_USER_ID || '').trim();
+    const igHost = (process.env.IG_API_HOST || '').trim();
+    const inferredHost = resolveInstagramGraphHost(igToken, igHost);
+    if (!igToken) {
+      const skipMsg =
+        'Instagram skipped: IG_ACCESS_TOKEN repository secret not configured yet in GitHub Settings -> Secrets and variables -> Actions.';
+      if (args.requireConfigured && args.platform === 'instagram') {
+        errors.push(skipMsg);
+      } else {
+        console.log(`[SOCIAL] ${skipMsg}`);
+      }
+    } else if (!igUserId && inferredHost !== 'graph.instagram.com') {
+      const skipMsg =
+        'Instagram skipped: IG_USER_ID repository secret not configured yet (required for Facebook Page graph.facebook.com tokens).';
+      if (args.requireConfigured && args.platform === 'instagram') {
+        errors.push(skipMsg);
+      } else {
+        console.log(`[SOCIAL] ${skipMsg}`);
+      }
     } else if (!args.imageUrl) {
       errors.push('Instagram skipped/failed: --image-url is required for Instagram Graph API.');
     } else {
@@ -315,8 +379,9 @@ async function main() {
           imageUrl: args.imageUrl,
           caption: post.instagramCaption,
           graphVersion: process.env.IG_GRAPH_VERSION || 'v21.0',
+          graphHost: igHost,
         });
-        console.log(`[SOCIAL] Published Instagram post ${res.postId}`);
+        console.log(`[SOCIAL] Published Instagram post ${res.postId} (via ${inferredHost})`);
         results.push(res);
       } catch (err) {
         errors.push(err instanceof Error ? err.message : String(err));

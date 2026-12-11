@@ -100,6 +100,7 @@ export const TIMEZONE_SLOTS = {
       'pdf-to-text',
       'resize-image',
       'compress-pdf',
+      'handwritten-sheet-to-excel',
     ],
   },
 };

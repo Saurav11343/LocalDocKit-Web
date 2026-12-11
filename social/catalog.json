@@ -253,6 +253,17 @@
     ]
   },
   {
+    "slug": "handwritten-sheet-to-excel",
+    "category": "excel",
+    "h1": "Handwritten Sheet to Digital Excel Converter — Paper Tables to XLSX",
+    "description": "Convert photos of handwritten sheets, notebook registers & paper tables into editable Excel (.xlsx) or CSV offline on-device with zero uploads.",
+    "howToSteps": [
+      "Upload or snap a clear photo of your handwritten sheet or paper table.",
+      "LocalDocKit cleans uneven paper shadows, runs local OCR, and aligns rows and columns into an editable grid.",
+      "Tap any cell to fix handwriting details, then export directly to Excel (.xlsx), CSV, JSON, or A4 PDF."
+    ]
+  },
+  {
     "slug": "pptx-to-pdf",
     "category": "ppt",
     "h1": "Convert PowerPoint (.PPTX) Slide Text & Notes to Handout PDF",
@@ -432,7 +443,7 @@
     "slug": "mobile-document-scanner",
     "category": "pdf",
     "h1": "Mobile Page Scanner — Scan Documents to PDF or Image Offline",
-    "description": "Scan receipts, notes, books, and IDs using your phone camera locally. Auto-detect paper edges, clean shadows, and export clean Scan Copy JPG or A4 PDF with zero uploads.",
+    "description": "Scan receipts, notes, books, and IDs using your phone camera locally. Auto-crop corners, clean shadows, and export Scan Copy JPG or A4 PDF offline.",
     "howToSteps": [
       "Tap Take Camera Photo or Live Viewfinder on your phone (or upload a tilted photo).",
       "Adjust the auto-detected 4 corner handles and pick Clean Color or Photocopy B&W.",
@@ -465,7 +476,7 @@
     "slug": "pdf-converter",
     "category": "pdf",
     "h1": "Local PDF Converter — PDF to Word (DOCX), Excel (XLSX), CSV & Markdown",
-    "description": "Local PDF converter running 100% in your browser: convert PDF to Word (.DOCX), Excel (.XLSX), CSV, HTML, Markdown, JSON, or PNG with built-in offline OCR fallback and zero server uploads.",
+    "description": "Local PDF converter in browser RAM: convert PDF to Word (.DOCX), Excel (.XLSX), CSV, HTML, Markdown, JSON, or PNG with offline OCR and zero uploads.",
     "howToSteps": [
       "Select or drop a PDF onto the PDF Converter studio.",
       "Pick your target format (Word .DOCX, Excel .XLSX, CSV, Markdown, HTML, JSON, or PNG Images).",
@@ -476,7 +487,7 @@
     "slug": "us-passport-photo-2x2",
     "category": "image",
     "h1": "Free 2×2 Inch US Passport Photo Maker (600×600 px @ 300 DPI)",
-    "description": "Crop, resize, and format 2×2 inch (600×600 px at 300 DPI) US Passport photos and 4×6 print sheets cleanly in your browser with automatic EXIF removal and zero uploads.",
+    "description": "Crop, resize, and format 2x2 inch (600x600 px at 300 DPI) US Passport photos and 4x6 print sheets cleanly in your browser with EXIF removal.",
     "howToSteps": [
       "Upload or drop a well-lit front-facing portrait onto the studio canvas.",
       "Pick the 1-click US Passport Photo (2×2 in) preset in Controls — automatically configures 600×600 px @ 300 DPI and ≤ 240 KB.",
@@ -498,7 +509,7 @@
     "slug": "uscis-pdf-compressor",
     "category": "pdf",
     "h1": "USCIS Immigration & Green Card PDF Compressor (Under 6 MB / 12 MB)",
-    "description": "Shrink bulky USCIS immigration, I-130, I-485, RFE, and tax return PDFs cleanly under 6 MB or 12 MB strictly inside your browser—zero server uploads of sensitive records.",
+    "description": "Shrink bulky USCIS immigration, I-130, I-485, RFE, and tax return PDFs cleanly under 6 MB or 12 MB inside your browser with zero server uploads.",
     "howToSteps": [
       "Drop your multi-page scanned USCIS packet onto Compress PDF.",
       "Select the USCIS Immigration / Green Card PDF (≤ 6 MB) preset or enter any custom KB cap.",
@@ -608,7 +619,7 @@
     "slug": "uk-schengen-passport-photo-35x45mm",
     "category": "image",
     "h1": "UK, Europe Schengen & Australia Passport Photo Maker (35×45 mm @ 300 DPI)",
-    "description": "Resize any photo to official 35×45 mm (413×531 px at 300 DPI) for UK HMPO, EU Schengen Visa, Germany, France, Singapore, and Australia passport applications offline.",
+    "description": "Resize photos to 35x45 mm (413x531 px at 300 DPI) for UK HMPO, EU Schengen Visa, Germany, France, Singapore, and Australia applications offline.",
     "howToSteps": [
       "Upload or capture a clear front-facing portrait on LocalDocKit.",
       "Select UK / EU Schengen / AU Passport (35×45 mm) preset — pre-set to 413×531 px @ 300 DPI.",
@@ -619,7 +630,7 @@
     "slug": "canada-passport-photo-50x70mm",
     "category": "image",
     "h1": "Canada Passport & PR Card Photo Resizer (50×70 mm Offline)",
-    "description": "Resize and crop photos to official Canadian 50×70 mm (2×2.75 in, 591×827 px @ 300 DPI) specifications for Canada Passports and IRCC Permanent Resident portals locally.",
+    "description": "Crop and resize photos to Canadian 50x70 mm (591x827 px @ 300 DPI) specifications for Canada Passports and IRCC Permanent Resident portals locally.",
     "howToSteps": [
       "Drop your portrait photo into Image Resize Studio.",
       "Use the pre-selected Canada Passport (50×70 mm) preset at 300 DPI.",
@@ -630,7 +641,7 @@
     "slug": "australia-canada-china-visa-photo-resizer",
     "category": "image",
     "h1": "China Visa (33×48 mm), Japan, Singapore & Global Visa Photo Resizer",
-    "description": "Format visa and ID photos to exact international millimeter standards including China Visa 33×48 mm (40–120 KB), Japan 35×45 mm, Singapore ICA, UAE & UK offline.",
+    "description": "Format visa and ID photos to exact millimeter sizes including China Visa 33x48 mm (40–120 KB), Japan 35x45 mm, Singapore ICA, UAE & UK offline.",
     "howToSteps": [
       "Open your portrait image privately inside Browser RAM.",
       "Choose China Visa (33×48 mm), UK/EU/Japan (35×45 mm), Canada (50×70 mm), or US (2×2 in).",
@@ -641,7 +652,7 @@
     "slug": "india-upsc-ssc-pan-photo-signature",
     "category": "image",
     "h1": "India UPSC, SSC, NEET, JEE & PAN Card Photo + 20 KB Signature Resizer",
-    "description": "Resize India exam & govt portal photos (UPSC, SSC, NTA NEET/JEE, NSDL/UTI PAN Card) strictly to 20–50 KB / 350×450 px and clean signatures to 10–20 KB offline.",
+    "description": "Resize India exam & portal photos (UPSC, SSC, NTA NEET/JEE, PAN Card) strictly to 20–50 KB (350x450 px) and clean signatures to 10–20 KB offline.",
     "howToSteps": [
       "Upload your passport photo or white-paper signature scan.",
       "Select UPSC / SSC / NEET Photo, PAN Card Photo (3.5×2.5 cm), or Signature Scan (10–20 KB).",
@@ -663,7 +674,7 @@
     "slug": "change-image-aspect-ratio-online",
     "category": "image",
     "h1": "Change Image Aspect Ratio Online (16:9, 9:16, 4:5, 4:3, 3:2, 1:1, 21:9)",
-    "description": "Convert images cleanly between 16:9, 9:16, 4:5, 4:3, 3:2, 1:1, and 21:9 aspect ratios locally. Use Pad/Fit with custom background colors or smart Cover fill with zero uploads.",
+    "description": "Convert images between 16:9, 9:16, 4:5, 4:3, 3:2, 1:1, and 21:9 aspect ratios locally using Pad/Fit or Cover crop with zero uploads.",
     "howToSteps": [
       "Upload or paste any image (JPG, PNG, WebP, HEIC).",
       "Pick an aspect ratio preset (4:5, 16:9, 9:16, 4:3, 3:2, 1:1, 21:9) or custom width × height.",
@@ -674,7 +685,7 @@
     "slug": "instagram-4x5-1080x1350-reels-resizer",
     "category": "image",
     "h1": "Instagram 4:5 (1080×1350), Square 1:1 & Reels 9:16 Photo Resizer",
-    "description": "Resize photos cleanly to Instagram's sharpest 4:5 feed ratio (1080×1350 px), 1:1 carousel square (1080×1080), or 9:16 Reels cover (1080×1920) offline with zero quality loss.",
+    "description": "Resize photos to Instagram 4:5 feed ratio (1080x1350 px), 1:1 square (1080x1080), or 9:16 Reels cover (1080x1920) offline with crisp sharpness.",
     "howToSteps": [
       "Open your photo or carousel batch locally in Image Resize.",
       "Choose Instagram Portrait Feed (4:5), Square (1:1), or Story/Reel (9:16).",
