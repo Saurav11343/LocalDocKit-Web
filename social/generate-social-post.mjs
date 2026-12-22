@@ -1,4 +1,5 @@
 import { chromium } from '@playwright/test';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,7 @@ function parseArgs(argv) {
     date: '',
     siteUrl: 'https://localdockit.com',
     exportCatalog: '',
+    withVideo: false,
   };
 
   for (const raw of argv) {
@@ -26,8 +28,13 @@ function parseArgs(argv) {
     else if (key === 'date') args.date = val;
     else if (key === 'site-url') args.siteUrl = val;
     else if (key === 'export-catalog') args.exportCatalog = path.resolve(process.cwd(), val);
+    else if (key === 'with-video') args.withVideo = val !== 'false';
   }
   return args;
+}
+
+function hasFfmpeg() {
+  return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0;
 }
 
 export async function generateSocialPost(options = {}) {
@@ -46,6 +53,7 @@ export async function generateSocialPost(options = {}) {
   const imagePath = path.join(outDir, payload.imageFilename);
   const metadataPath = path.join(outDir, 'post.json');
 
+  let videoPath = null;
   const browser = await chromium.launch({
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
@@ -61,16 +69,59 @@ export async function generateSocialPost(options = {}) {
       quality: 92,
     });
     await page.close();
+
+    if (options.withVideo && payload.reelHtml && hasFfmpeg()) {
+      const rawDir = path.join(outDir, '_video_raw');
+      fs.mkdirSync(rawDir, { recursive: true });
+      const vCtx = await browser.newContext({
+        viewport: { width: 540, height: 960 },
+        deviceScaleFactor: 2,
+        recordVideo: { dir: rawDir, size: { width: 540, height: 960 } },
+      });
+      const vPage = await vCtx.newPage();
+      await vPage.setContent(payload.reelHtml, { waitUntil: 'load' });
+      await vPage.waitForTimeout(6400);
+      const videoHandle = vPage.video();
+      await vCtx.close();
+      const recordedWebm = videoHandle ? await videoHandle.path() : '';
+      if (recordedWebm && fs.existsSync(recordedWebm)) {
+        const targetMp4 = path.join(outDir, payload.videoFilename);
+        execFileSync(
+          'ffmpeg',
+          [
+            '-y',
+            '-i',
+            recordedWebm,
+            '-vf',
+            'scale=1080:1920:flags=lanczos',
+            '-c:v',
+            'libx264',
+            '-pix_fmt',
+            'yuv420p',
+            '-movflags',
+            '+faststart',
+            targetMp4,
+          ],
+          { stdio: 'ignore' },
+        );
+        if (fs.existsSync(targetMp4)) {
+          videoPath = targetMp4;
+        }
+      }
+      fs.rmSync(rawDir, { recursive: true, force: true });
+    }
   } finally {
     await browser.close();
   }
 
-  const { html: _omitHtml, ...metadata } = payload;
+  const { html: _omitHtml, reelHtml: _omitReelHtml, ...metadata } = payload;
   const outputRecord = {
     ...metadata,
     generatedAt: new Date().toISOString(),
     imagePath,
     imageBytes: fs.statSync(imagePath).size,
+    videoPath,
+    videoBytes: videoPath ? fs.statSync(videoPath).size : 0,
   };
   fs.writeFileSync(metadataPath, JSON.stringify(outputRecord, null, 2) + '\n', 'utf8');
   return outputRecord;

@@ -747,6 +747,7 @@ export function buildSocialPostPayload({
 
   const isoDate = date.toISOString().slice(0, 10).replace(/-/g, '');
   const imageFilename = `post-${isoDate}-slot${slot.slotNumber}-${item.slug}.jpg`;
+  const videoFilename = `reel-${isoDate}-slot${slot.slotNumber}-${item.slug}.mp4`;
 
   const shortTags = buildHashtags({
     category: item.category || 'pdf',
@@ -763,6 +764,25 @@ export function buildSocialPostPayload({
     '',
     `${fullUrl} ${shortTags.join(' ')}`,
   ].join('\n');
+
+  const threadsText = [
+    headline,
+    '',
+    `${hook}`,
+    '',
+    `Run locally in browser RAM (0 uploads): ${fullUrl}`,
+  ].join('\n');
+
+  const pinTitle = `${headline} — 100% Offline, 0 Uploads`.slice(0, 100);
+  const pinDescription = [
+    item.description,
+    '',
+    ...steps.slice(0, 3).map((s, idx) => `${idx + 1}. ${s}`),
+    '',
+    `Free offline tool (${fullUrl}) ${shortTags.join(' ')}`,
+  ]
+    .join('\n')
+    .slice(0, 800);
 
   const altText = `${headline} — 3-step zero-upload workflow card for ${fullUrl}`;
 
@@ -814,6 +834,61 @@ export function buildSocialPostPayload({
     regionLabel: slot.regionLabel.toUpperCase(),
   });
 
+  const reelHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 540px; height: 960px; overflow: hidden;
+      font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(155deg, #07191c 0%, #0d3338 55%, #064e3b 100%);
+      color: #f8fafc; padding: 38px 32px;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    body::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .z { position: relative; z-index: 1; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .top { display: flex; align-items: center; justify-content: space-between; animation: fadeUp .5s ease-out both; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; }
+    .mark { width: 32px; height: 32px; border-radius: 9px; background: #14b8a6; color: #042f2e; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .pill { background: rgba(45,212,191,0.18); border: 1px solid rgba(94,234,212,0.45); color: #5eead4; font-size: 10px; font-weight: 800; padding: 6px 11px; border-radius: 999px; letter-spacing: .6px; }
+    h1 { font-size: 36px; line-height: 1.08; font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; animation: fadeUp .65s .3s ease-out both; }
+    .sub { font-size: 15px; line-height: 1.45; color: #cbd5e1; animation: fadeUp .65s .7s ease-out both; }
+    .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+    .step { background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.28); border-radius: 16px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; line-height: 1.38; font-weight: 600; opacity: 0; }
+    .s1 { animation: fadeUp .6s 1.3s ease-out forwards; }
+    .s2 { animation: fadeUp .6s 2.2s ease-out forwards; }
+    .s3 { animation: fadeUp .6s 3.1s ease-out forwards; }
+    .num { width: 26px; height: 26px; border-radius: 8px; background: #14b8a6; color: #042f2e; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cta-card { background: #ffffff; color: #0f172a; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; opacity: 0; animation: fadeUp .7s 4.0s ease-out forwards, pulseBtn 1.8s 4.9s ease-in-out infinite; }
+    .cta-tag { font-size: 10px; font-weight: 800; color: #0f766e; letter-spacing: .7px; text-transform: uppercase; }
+    .cta-url { font-size: 18px; font-weight: 900; word-break: break-word; }
+    .cta-btn { background: #0f766e; color: #ffffff; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 800; text-align: center; margin-top: 2px; }
+  </style></head><body>
+    <div class="top z"><div class="brand"><div class="mark">L</div><span>LocalDocKit</span></div><div class="pill">0 BYTES UPLOADED</div></div>
+    <div class="z">
+      <h1>${escapeHtml(headline)}</h1>
+      <p class="sub">${escapeHtml(item.description)}</p>
+      <div class="steps">
+        ${steps.slice(0, 3).map((s, idx) => `<div class="step s${idx + 1}"><div class="num">${idx + 1}</div><div>${escapeHtml(s)}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="cta-card z">
+      <div class="cta-tag">100% Free • No Login • Works Offline</div>
+      <div class="cta-url">${escapeHtml(displayUrl)}</div>
+      <div class="cta-btn">Open Free on Web PWA &amp; Android →</div>
+    </div>
+  </body></html>`;
+
   return {
     slug: item.slug,
     category: item.category || 'pdf',
@@ -827,11 +902,15 @@ export function buildSocialPostPayload({
     description: item.description,
     url: fullUrl,
     imageFilename,
+    videoFilename,
     width: 1080,
     height: 1350,
     badges,
     altText,
     shortPostText,
+    threadsText,
+    pinTitle,
+    pinDescription,
     telegramCaption,
     articleTitle,
     articleMarkdown,
@@ -841,5 +920,6 @@ export function buildSocialPostPayload({
     linkedinTags,
     instagramTags,
     html,
+    reelHtml,
   };
 }

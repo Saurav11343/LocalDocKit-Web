@@ -34,6 +34,8 @@ on:
           - all
           - both
           - instagram
+          - threads
+          - pinterest
           - linkedin
           - bluesky
           - mastodon
@@ -70,45 +72,58 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright Chromium for 1080x1350 card rendering
+      - name: Install ffmpeg & Playwright Chromium for 1080x1350 Cards + 1080x1920 Reels
         working-directory: social
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           npm init -y >/dev/null 2>&1 || true
           npm install --no-save @playwright/test
           npx playwright install chromium --with-deps
 
-      - name: Generate daily 1080x1350 image & multi-platform copy
+      - name: Generate daily 1080x1350 image, 1080x1920 Reel MP4 & multi-platform copy
         id: gen
         working-directory: social
         run: |
           SLOT="${{ github.event.inputs.slot || 'auto' }}"
           SLUG="${{ github.event.inputs.slug || '' }}"
-          node generate-social-post.mjs --slot="${SLOT}" --slug="${SLUG}" --out-dir=out
+          node generate-social-post.mjs --slot="${SLOT}" --slug="${SLUG}" --out-dir=out --with-video=true
           IMG_FILE=$(node -e "const m=require('./out/post.json'); console.log(m.imageFilename);")
+          VID_FILE=$(node -e "const m=require('./out/post.json'); console.log(m.videoPath ? m.videoFilename : '');")
           echo "image_filename=${IMG_FILE}" >> "$GITHUB_OUTPUT"
+          echo "video_filename=${VID_FILE}" >> "$GITHUB_OUTPUT"
           cat out/post.json
 
-      - name: Publish clean 1-commit image snapshot to social-cdn branch for HTTPS hosting
+      - name: Publish clean 1-commit media snapshot to social-cdn branch for HTTPS hosting
         id: cdn
         if: github.event.inputs.dry_run != 'true'
         run: |
           IMG_FILE="${{ steps.gen.outputs.image_filename }}"
+          VID_FILE="${{ steps.gen.outputs.video_filename }}"
           mkdir -p /tmp/social-cdn
           cp "social/out/${IMG_FILE}" "/tmp/social-cdn/${IMG_FILE}"
           cp "social/out/post.json" "/tmp/social-cdn/latest-post.json"
+          if [ -n "${VID_FILE}" ] && [ -f "social/out/${VID_FILE}" ]; then
+            cp "social/out/${VID_FILE}" "/tmp/social-cdn/${VID_FILE}"
+          fi
           cd /tmp/social-cdn
           git init -q
           git config user.name "localdockit-autopilot[bot]"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b social-cdn
-          git add "${IMG_FILE}" latest-post.json
+          git add .
           git commit -q -m "social-cdn: ${IMG_FILE}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" social-cdn:social-cdn
 
           IMAGE_URL="https://raw.githubusercontent.com/${{ github.repository }}/social-cdn/${IMG_FILE}"
           echo "image_url=${IMAGE_URL}" >> "$GITHUB_OUTPUT"
+          VIDEO_URL=""
+          if [ -n "${VID_FILE}" ] && [ -f "/tmp/social-cdn/${VID_FILE}" ]; then
+            VIDEO_URL="https://raw.githubusercontent.com/${{ github.repository }}/social-cdn/${VID_FILE}"
+          fi
+          echo "video_url=${VIDEO_URL}" >> "$GITHUB_OUTPUT"
 
-          # Wait briefly until GitHub Raw CDN returns 200 OK + image/jpeg
+          # Wait briefly until GitHub Raw CDN returns 200 OK
           for i in $(seq 1 10); do
             code=$(curl -sS -o /dev/null -w "%{http_code}" "${IMAGE_URL}")
             echo "CDN probe #${i}: ${IMAGE_URL} -> HTTP ${code}"
@@ -124,6 +139,11 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_GRAPH_VERSION: ${{ vars.IG_GRAPH_VERSION || 'v21.0' }}
           IG_API_HOST: ${{ vars.IG_API_HOST || 'auto' }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          PINTEREST_API_BASE: ${{ vars.PINTEREST_API_BASE || 'https://api.pinterest.com' }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
           LINKEDIN_TOKEN_ISSUED_AT: ${{ vars.LINKEDIN_TOKEN_ISSUED_AT }}
@@ -142,6 +162,7 @@ jobs:
           PLATFORM="${{ github.event.inputs.platform || 'all' }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
           IMAGE_URL="${{ steps.cdn.outputs.image_url }}"
+          VIDEO_URL="${{ steps.cdn.outputs.video_url }}"
           if [ "${DRY_RUN}" = "true" ]; then
             node social/publish-social.mjs --meta=social/out/post.json --platform="${PLATFORM}" --dry-run=true
           else
@@ -149,15 +170,20 @@ jobs:
             if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${PLATFORM}" != "all" ] && [ "${PLATFORM}" != "both" ]; then
               REQ_CFG="true"
             fi
-            node social/publish-social.mjs --meta=social/out/post.json --image-url="${IMAGE_URL}" --platform="${PLATFORM}" --require-configured="${REQ_CFG}"
+            node social/publish-social.mjs --meta=social/out/post.json --image-url="${IMAGE_URL}" --video-url="${VIDEO_URL}" --platform="${PLATFORM}" --require-configured="${REQ_CFG}"
           fi
           {
             echo "### Daily Multi-Platform Autopilot Run"
             echo "- **Generated Image:** \`${{ steps.gen.outputs.image_filename }}\`"
+            if [ -n "${VIDEO_URL}" ]; then
+              echo "- **Reel Video URL:** ${VIDEO_URL}"
+            fi
             if [ -n "${IMAGE_URL}" ]; then
               echo "- **CDN Image URL:** ${IMAGE_URL}"
             fi
-            echo "- **Instagram (`IG_ACCESS_TOKEN`):** $([ -n \"$IG_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Instagram / Reels (`IG_ACCESS_TOKEN`):** $([ -n \"$IG_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Threads (`THREADS_ACCESS_TOKEN`):** $([ -n \"$THREADS_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Pinterest (`PINTEREST_ACCESS_TOKEN` + `PINTEREST_BOARD_ID`):** $([ -n \"$PINTEREST_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
             echo "- **LinkedIn (`LINKEDIN_ACCESS_TOKEN`):** $([ -n \"$LINKEDIN_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
             echo "- **Bluesky (`BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`):** $([ -n \"$BLUESKY_APP_PASSWORD\" ] && echo 'Configured' || echo 'Pending secret')"
             echo "- **Mastodon (`MASTODON_ACCESS_TOKEN`):** $([ -n \"$MASTODON_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"

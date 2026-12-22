@@ -102,7 +102,9 @@ This repository runs [daily-social-autopilot.yml](.github/workflows/daily-social
 
 | Platform | Required Repository Secret(s) | Token Expiry |
 | :--- | :--- | :--- |
-| Instagram | `IG_ACCESS_TOKEN`, `IG_USER_ID` (Facebook tokens) | Long-lived |
+| Instagram / Reels | `IG_ACCESS_TOKEN`, `IG_USER_ID` (Facebook tokens) | Long-lived |
+| Threads | `THREADS_ACCESS_TOKEN` (+ optional `THREADS_USER_ID`) | 60d (refreshable) |
+| Pinterest Pins | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Refreshable |
 | LinkedIn | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN` | 60 days |
 | Bluesky | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` | Never expires |
 | Mastodon / Fediverse | `MASTODON_ACCESS_TOKEN` (+ optional var `MASTODON_INSTANCE`) | Never expires |

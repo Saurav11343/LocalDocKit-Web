@@ -79,19 +79,21 @@ export async function publishToInstagram({
   accessToken,
   igUserId = '',
   imageUrl,
+  videoUrl = '',
   caption,
   graphVersion = 'v21.0',
   graphHost = '',
   pollIntervalMs = 2500,
-  maxPolls = 12,
+  maxPolls = 18,
   fetchImpl = fetch,
 }) {
   const cleanToken = String(accessToken || '').trim();
   if (!cleanToken) {
     throw new Error('Missing IG_ACCESS_TOKEN.');
   }
-  if (!imageUrl || !/^https:\/\//i.test(imageUrl)) {
-    throw new Error(`Instagram image_url must be a public HTTPS URL. Got: ${imageUrl}`);
+  const useReelsVideo = Boolean(videoUrl && /^https:\/\//i.test(videoUrl));
+  if (!useReelsVideo && (!imageUrl || !/^https:\/\//i.test(imageUrl))) {
+    throw new Error(`Instagram image_url or video_url must be a public HTTPS URL. Got: ${imageUrl}`);
   }
 
   const host = resolveInstagramGraphHost(cleanToken, graphHost);
@@ -104,14 +106,23 @@ export async function publishToInstagram({
   });
 
   const base = `https://${host}/${graphVersion}/${encodeURIComponent(resolvedUserId)}`;
+  const mediaParams = useReelsVideo
+    ? {
+        media_type: 'REELS',
+        video_url: videoUrl,
+        share_to_feed: 'true',
+        caption,
+        access_token: cleanToken,
+      }
+    : {
+        image_url: imageUrl,
+        caption,
+        access_token: cleanToken,
+      };
   const createRes = await fetchImpl(`${base}/media`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      image_url: imageUrl,
-      caption,
-      access_token: cleanToken,
-    }).toString(),
+    body: new URLSearchParams(mediaParams).toString(),
   });
   const createData = await parseJsonSafe(createRes);
   if (!createRes.ok || !createData.id) {
@@ -150,8 +161,138 @@ export async function publishToInstagram({
 
   return {
     platform: 'instagram',
+    mediaType: useReelsVideo ? 'REELS' : 'IMAGE',
     creationId,
     postId: String(publishData.id),
+  };
+}
+
+export async function publishToThreads({
+  accessToken,
+  threadsUserId = '',
+  text,
+  imageUrl = '',
+  videoUrl = '',
+  pollIntervalMs = 2500,
+  maxPolls = 12,
+  fetchImpl = fetch,
+}) {
+  const token = String(accessToken || '').trim();
+  if (!token) throw new Error('Missing THREADS_ACCESS_TOKEN.');
+
+  let uid = String(threadsUserId || '').trim();
+  if (!uid || uid.toLowerCase() === 'me') {
+    const meRes = await fetchImpl(
+      `https://graph.threads.net/v1.0/me?fields=id,username&access_token=${encodeURIComponent(token)}`,
+      { method: 'GET' },
+    );
+    const meData = await parseJsonSafe(meRes);
+    if (!meRes.ok || !meData?.id) {
+      throw new Error(`Threads /me resolution failed (${meRes.status}): ${JSON.stringify(meData)}`);
+    }
+    uid = String(meData.id);
+  }
+
+  const hasVideo = Boolean(videoUrl && /^https:\/\//i.test(videoUrl));
+  const hasImage = !hasVideo && Boolean(imageUrl && /^https:\/\//i.test(imageUrl));
+  const params = new URLSearchParams({
+    media_type: hasVideo ? 'VIDEO' : hasImage ? 'IMAGE' : 'TEXT',
+    text: String(text || '').slice(0, 500),
+    access_token: token,
+  });
+  if (hasVideo) params.set('video_url', videoUrl);
+  else if (hasImage) params.set('image_url', imageUrl);
+
+  const base = `https://graph.threads.net/v1.0/${encodeURIComponent(uid)}`;
+  const createRes = await fetchImpl(`${base}/threads`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params.toString(),
+  });
+  const createData = await parseJsonSafe(createRes);
+  if (!createRes.ok || !createData?.id) {
+    throw new Error(`Threads container creation failed (${createRes.status}): ${JSON.stringify(createData)}`);
+  }
+
+  const creationId = String(createData.id);
+  if (hasVideo || hasImage) {
+    for (let i = 0; i < maxPolls; i++) {
+      const statusRes = await fetchImpl(
+        `https://graph.threads.net/v1.0/${encodeURIComponent(creationId)}?fields=status,error_message&access_token=${encodeURIComponent(token)}`,
+        { method: 'GET' },
+      );
+      const statusData = await parseJsonSafe(statusRes);
+      if (statusData?.status === 'FINISHED' || statusData?.status === 'PUBLISHED') break;
+      if (statusData?.status === 'ERROR' || statusData?.status === 'EXPIRED') {
+        throw new Error(`Threads container ${creationId} failed: ${JSON.stringify(statusData)}`);
+      }
+      if (i < maxPolls - 1 && pollIntervalMs > 0) {
+        await new Promise((r) => setTimeout(r, pollIntervalMs));
+      }
+    }
+  }
+
+  const pubRes = await fetchImpl(`${base}/threads_publish`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ creation_id: creationId, access_token: token }).toString(),
+  });
+  const pubData = await parseJsonSafe(pubRes);
+  if (!pubRes.ok || !pubData?.id) {
+    throw new Error(`Threads publish failed (${pubRes.status}): ${JSON.stringify(pubData)}`);
+  }
+  return {
+    platform: 'threads',
+    userId: uid,
+    postId: String(pubData.id),
+  };
+}
+
+export async function publishToPinterest({
+  accessToken,
+  boardId,
+  title,
+  description,
+  link,
+  imageUrl,
+  altText = 'LocalDocKit zero-upload offline tool',
+  apiBaseUrl = 'https://api.pinterest.com',
+  fetchImpl = fetch,
+}) {
+  const token = String(accessToken || '').trim();
+  const board = String(boardId || '').trim();
+  if (!token || !board) {
+    throw new Error('Missing PINTEREST_ACCESS_TOKEN or PINTEREST_BOARD_ID.');
+  }
+  if (!imageUrl || !/^https:\/\//i.test(imageUrl)) {
+    throw new Error(`Pinterest requires public HTTPS imageUrl. Got: ${imageUrl}`);
+  }
+  const base = apiBaseUrl.replace(/\/+$/, '');
+  const res = await fetchImpl(`${base}/v5/pins`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      board_id: board,
+      title: String(title || '').slice(0, 100),
+      description: String(description || '').slice(0, 800),
+      link,
+      alt_text: String(altText).slice(0, 500),
+      media_source: {
+        source_type: 'image_url',
+        url: imageUrl,
+      },
+    }),
+  });
+  const data = await parseJsonSafe(res);
+  if (!res.ok || !data?.id) {
+    throw new Error(`Pinterest pin publish failed (${res.status}): ${JSON.stringify(data)}`);
+  }
+  return {
+    platform: 'pinterest',
+    pinId: String(data.id),
   };
 }
 
@@ -670,6 +811,7 @@ function parseArgs(argv) {
   const args = {
     meta: '',
     imageUrl: '',
+    videoUrl: '',
     platform: 'all',
     dryRun: false,
     requireConfigured: false,
@@ -680,6 +822,7 @@ function parseArgs(argv) {
     const val = rest.join('=');
     if (key === 'meta') args.meta = path.resolve(process.cwd(), val);
     else if (key === 'image-url') args.imageUrl = val;
+    else if (key === 'video-url') args.videoUrl = val;
     else if (key === 'platform') args.platform = (val || 'all').toLowerCase();
     else if (key === 'dry-run') args.dryRun = val !== 'false';
     else if (key === 'require-configured') args.requireConfigured = val !== 'false';
@@ -735,19 +878,69 @@ async function main() {
       const skipMsg = 'Instagram skipped: IG_USER_ID not configured.';
       if (args.requireConfigured && args.platform === 'instagram') errors.push(skipMsg);
       else console.log(`[SOCIAL] ${skipMsg}`);
-    } else if (!args.imageUrl) {
-      errors.push('Instagram failed: --image-url is required.');
+    } else if (!args.imageUrl && !args.videoUrl) {
+      errors.push('Instagram failed: --image-url or --video-url is required.');
     } else {
       try {
         const res = await publishToInstagram({
           accessToken: igToken,
           igUserId,
           imageUrl: args.imageUrl,
+          videoUrl: args.videoUrl,
           caption: post.instagramCaption,
           graphVersion: process.env.IG_GRAPH_VERSION || 'v21.0',
           graphHost: igHost,
         });
-        console.log(`[SOCIAL] Published Instagram post ${res.postId} (via ${inferredHost})`);
+        console.log(`[SOCIAL] Published Instagram ${res.mediaType} post ${res.postId} (via ${inferredHost})`);
+        results.push(res);
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
+    }
+  }
+
+  if (want('threads')) {
+    const thToken = (process.env.THREADS_ACCESS_TOKEN || '').trim();
+    const thUserId = (process.env.THREADS_USER_ID || '').trim();
+    if (!thToken) {
+      console.log('[SOCIAL] Skipping Threads: THREADS_ACCESS_TOKEN not configured.');
+    } else {
+      try {
+        const res = await publishToThreads({
+          accessToken: thToken,
+          threadsUserId: thUserId,
+          text: post.threadsText || post.shortPostText || `${post.title}\n\n${post.url}`,
+          imageUrl: args.imageUrl,
+          videoUrl: args.videoUrl,
+        });
+        console.log(`[SOCIAL] Published Threads post ${res.postId}`);
+        results.push(res);
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
+    }
+  }
+
+  if (want('pinterest')) {
+    const pinToken = (process.env.PINTEREST_ACCESS_TOKEN || '').trim();
+    const pinBoard = (process.env.PINTEREST_BOARD_ID || '').trim();
+    if (!pinToken || !pinBoard) {
+      console.log('[SOCIAL] Skipping Pinterest: PINTEREST_ACCESS_TOKEN / PINTEREST_BOARD_ID not configured.');
+    } else if (!args.imageUrl) {
+      errors.push('Pinterest failed: --image-url is required.');
+    } else {
+      try {
+        const res = await publishToPinterest({
+          accessToken: pinToken,
+          boardId: pinBoard,
+          title: post.pinTitle || post.title,
+          description: post.pinDescription || post.description || post.shortPostText,
+          link: post.url,
+          imageUrl: args.imageUrl,
+          altText: post.altText || `${post.title} — ${post.url}`,
+          apiBaseUrl: process.env.PINTEREST_API_BASE || 'https://api.pinterest.com',
+        });
+        console.log(`[SOCIAL] Published Pinterest pin ${res.pinId}`);
         results.push(res);
       } catch (err) {
         errors.push(err instanceof Error ? err.message : String(err));
