@@ -3,6 +3,9 @@
 Run **78 offline workflows** inside browser RAM or on Android — zero files uploaded, zero watermarks, works in Airplane Mode.
 
 - **Live Web & PWA Studio:** [https://localdockit.com](https://localdockit.com/)
+- **Security & CISO Architecture Brief (PDF):** [https://localdockit.com/security](https://localdockit.com/security) · [1-Page CISO Brief PDF](trust/localdockit-ciso-zero-upload-brief.pdf)
+- **90-Second F12 Network + Airplane Mode Proof:** [Watch Demo Video (.webm)](trust/localdockit-zero-upload-90s-proof.webm)
+- **MIT Playwright Zero-Upload Verifier:** See [`verifier/`](verifier/README.md) (`cd verifier && npm install && npm run verify`)
 - **Android App & Direct APK:** [https://localdockit.com/LocalDocKit.apk](https://localdockit.com/LocalDocKit.apk)
 - **RSS Directory Feed:** [https://localdockit.com/rss.xml](https://localdockit.com/rss.xml)
 - **Full Guides & FAQs:** [https://localdockit.com/guides](https://localdockit.com/guides)

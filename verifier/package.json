@@ -1,0 +1,15 @@
+{
+  "name": "localdockit-zero-upload-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Independent MIT-licensed Playwright audit script verifying that LocalDocKit uploads 0 document bytes across online & offline Airplane Mode workflows.",
+  "scripts": {
+    "verify": "node verify-zero-upload.mjs",
+    "verify:json": "node verify-zero-upload.mjs --json"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}
