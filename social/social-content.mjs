@@ -23,10 +23,16 @@ export const TIMEZONE_SLOTS = {
       'australia-canada-china-visa-photo-resizer',
       'passport-photo-sheet-maker',
       'deskew-scanned-document',
+      'bw-print-scan',
+      'image-to-link',
+      'static-qr-code-generator',
+      'ai-pii-anonymizer',
+      'office-metadata-scrubber',
       'blur-redact-id-card',
       'compress-pdf-to-1mb',
       'heic-to-jpg',
       'remove-image-background-offline',
+      'whatsapp-sticker-maker',
       'pdf-to-word',
       'pdf-to-excel',
       'merge-pdf',
@@ -58,6 +64,7 @@ export const TIMEZONE_SLOTS = {
       'merge-pdf-offline',
       'ocr-scanned-pdf-offline',
       'compare-pdf',
+      'edit-pdf-text',
       'fill-annotate-pdf-offline',
       'split-pdf',
       'organize-watermark-pdf',
@@ -68,6 +75,7 @@ export const TIMEZONE_SLOTS = {
       'pdf-to-images',
       'image-convert',
       'change-image-aspect-ratio-online',
+      'telegram-sticker-maker',
     ],
   },
   3: {
@@ -101,6 +109,8 @@ export const TIMEZONE_SLOTS = {
       'resize-image',
       'compress-pdf',
       'handwritten-sheet-to-excel',
+      'discord-emote-maker',
+      'whatsapp-gif-maker',
     ],
   },
 };
@@ -738,6 +748,61 @@ export function buildSocialPostPayload({
   const isoDate = date.toISOString().slice(0, 10).replace(/-/g, '');
   const imageFilename = `post-${isoDate}-slot${slot.slotNumber}-${item.slug}.jpg`;
 
+  const shortTags = buildHashtags({
+    category: item.category || 'pdf',
+    regionId: slot.id,
+    maxCount: 3,
+    lowercaseOnly: false,
+  });
+
+  const shortPostText = [
+    headline,
+    '',
+    steps[0],
+    '0 bytes uploaded • Runs in browser RAM & offline Android APK.',
+    '',
+    `${fullUrl} ${shortTags.join(' ')}`,
+  ].join('\n');
+
+  const altText = `${headline} — 3-step zero-upload workflow card for ${fullUrl}`;
+
+  const rawCategoryTag = String(item.category || 'pdf')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+  const articleTags = Array.from(
+    new Set(['privacy', 'webdev', 'productivity', rawCategoryTag].filter(Boolean)),
+  ).slice(0, 4);
+
+  const articleTitle = `${headline} Without Uploading Sensitive Files (100% Client-Side)`;
+  const articleMarkdown = [
+    `Most online file converters upload your documents to remote servers, put them in queues, and hit you with 2-file daily limits.`,
+    '',
+    `**${headline}** in [LocalDocKit](${fullUrl}) runs **100% locally inside browser memory (RAM)** using WebAssembly and HTML5 Canvas—so **0 bytes ever leave your device**.`,
+    '',
+    `## How It Works Locally (${displayUrl})`,
+    '',
+    ...steps.map((s, idx) => `${idx + 1}. ${s}`),
+    '',
+    '## Verify Privacy Yourself',
+    '- Open Chrome/Edge DevTools (`F12`) -> **Network** tab -> filter XHR/Fetch while processing: **0 upload requests**.',
+    '- Switch on **Airplane Mode** once loaded: exports keep working seamlessly offline.',
+    '',
+    '## Available Platforms',
+    `- **Web / PWA (Desktop & Mobile):** [${fullUrl}](${fullUrl})`,
+    `- **All 78 Offline Tools:** [${baseSite}/guides](${baseSite}/guides)`,
+    `- **Android APK / Play Store:** [${baseSite}/LocalDocKit.apk](${baseSite}/LocalDocKit.apk)`,
+  ].join('\n');
+
+  const telegramCaption = [
+    `<b>${escapeHtml(headline)}</b>`,
+    '',
+    escapeHtml(hook),
+    '',
+    ...steps.slice(0, 3).map((s, idx) => `${idx + 1}. ${escapeHtml(s)}`),
+    '',
+    `0 bytes uploaded • Works offline on Web PWA &amp; Android`,
+  ].join('\n');
+
   const html = renderCardHtml({
     theme,
     headline,
@@ -759,11 +824,18 @@ export function buildSocialPostPayload({
     indexInSlot,
     dayOfYear,
     title: headline,
+    description: item.description,
     url: fullUrl,
     imageFilename,
     width: 1080,
     height: 1350,
     badges,
+    altText,
+    shortPostText,
+    telegramCaption,
+    articleTitle,
+    articleMarkdown,
+    articleTags,
     linkedinCaption,
     instagramCaption,
     linkedinTags,

@@ -716,7 +716,7 @@
   },
   {
     "slug": "pdf-to-word",
-    "category": "doc",
+    "category": "pdf",
     "h1": "Local PDF to Word Converter (.DOCX) — Offline & Zero Upload",
     "description": "Convert PDF to editable Microsoft Word (.DOCX) locally inside your browser without uploading private contracts, resumes, or bank statements.",
     "howToSteps": [
@@ -727,13 +727,123 @@
   },
   {
     "slug": "pdf-to-excel",
-    "category": "doc",
+    "category": "pdf",
     "h1": "Local PDF to Excel (.XLSX & CSV) Converter — No Upload",
     "description": "Extract financial tables and statements from PDF into Excel (.XLSX) or CSV spreadsheets locally inside your browser with zero uploads.",
     "howToSteps": [
       "Drop your invoice or statement PDF onto the LocalDocKit PDF to Excel studio.",
       "Select Excel Sheet (.XLSX) or CSV Table (.CSV) and inspect detected rows.",
       "Export your cleaned spreadsheet locally with zero confidential data leaving your device."
+    ]
+  },
+  {
+    "slug": "bw-print-scan",
+    "category": "image",
+    "h1": "Clean B&W Document Scan for Printing — Remove Dark Shadows Offline",
+    "description": "Turn phone photos of paper documents into clean white-background black-and-white scans for printing. Removes dark shadows locally with zero uploads.",
+    "howToSteps": [
+      "Drop one or more phone-captured document photos into B&W Print Scan.",
+      "Pick Clean B&W Text, Heavy Shadow Fix, Fine Pen & Receipt, or Soft Print Scan and adjust Ink Sensitivity if needed.",
+      "Download shadow-free white-paper PNG/JPG scans or pack every cleaned page into a single Printable A4 PDF."
+    ]
+  },
+  {
+    "slug": "image-to-link",
+    "category": "image",
+    "h1": "Free Zero-Upload Image Hosting Link — Share Without Servers",
+    "description": "Create free permanent image hosting links for Reddit, WhatsApp, email & HTML without uploading to any server. AES-256 lock, view-only & expiry.",
+    "howToSteps": [
+      "Drop any JPG, PNG, WebP, AVIF, or HEIC image into the Zero-Upload Link tool (EXIF and GPS tags are stripped automatically).",
+      "Choose Compact (Reddit comments), Balanced (Reddit posts, Slack & WhatsApp), or HD (email & direct browser). Auto format picks AVIF when supported, else WebP.",
+      "Optionally turn on Revocable Link (opt-in) so you can delete the link or change its expiry anytime in Manage Links, or open Options & Privacy for AES-256 lock and view-only mode, then copy your Direct Link, Reddit Markdown, Email, or HTML <img> embed."
+    ]
+  },
+  {
+    "slug": "static-qr-code-generator",
+    "category": "image",
+    "h1": "Free Static QR Code Generator — URL, Wi-Fi, UPI & vCard Offline",
+    "description": "Create permanent static QR codes for URLs, Wi-Fi passwords, UPI payments, and vCards offline. Zero redirect tracking, never expires, PNG & SVG export.",
+    "howToSteps": [
+      "Choose URL / Text, Wi-Fi, UPI Pay, or vCard in Controls.",
+      "Enter your details and pick custom color, resolution, and error correction level.",
+      "Download a crisp PNG or scalable SVG QR code that never expires."
+    ]
+  },
+  {
+    "slug": "ai-pii-anonymizer",
+    "category": "doc",
+    "h1": "AI & ChatGPT PII Anonymizer — Mask & Restore Locally",
+    "description": "Anonymize emails, phones, SSNs, Aadhaar, PAN, cards & API keys before pasting into ChatGPT. Restore AI replies locally using volatile RAM mapping.",
+    "howToSteps": [
+      "Paste text or load a TXT, DOCX, or PDF file locally.",
+      "Select PII detectors and optional custom terms, then copy the safe anonymized prompt.",
+      "Switch to Restore Reply, paste the AI response, and restore your original values in RAM."
+    ]
+  },
+  {
+    "slug": "office-metadata-scrubber",
+    "category": "doc",
+    "h1": "Office Metadata Scrubber — Clean DOCX, XLSX & PPTX Offline",
+    "description": "Inspect and strip hidden author names, company tags, comments, thumbnails & Word tracked changes from DOCX, XLSX, and PPTX files 100% locally.",
+    "howToSteps": [
+      "Drop a .docx, .xlsx, or .pptx file to inspect all hidden metadata and parts.",
+      "Choose which fields to strip (author/company, comments, thumbnail, tracked changes, speaker notes).",
+      "Click Scrub & Download Clean Copy to save a sanitized document locally."
+    ]
+  },
+  {
+    "slug": "edit-pdf-text",
+    "category": "pdf",
+    "h1": "Free Offline PDF Editor — Edit Text, Delete/Add Images & Shapes",
+    "description": "Edit or find-replace PDF text, delete or replace embedded images, add photos, whiteout regions, highlights & shapes 100% locally offline.",
+    "howToSteps": [
+      "Drop a PDF in PDF Editor to highlight editable text lines and embedded images on the page.",
+      "Click any text line to edit/find-replace, click an embedded image to delete or swap it, or add new images, whiteout boxes, and shapes.",
+      "Click Apply Edits & Save PDF to export cleanly in browser RAM."
+    ]
+  },
+  {
+    "slug": "whatsapp-sticker-maker",
+    "category": "image",
+    "h1": "Free Offline WhatsApp Sticker, Custom Emoji & GIF Maker (No Watermarks)",
+    "description": "Make 512×512 WhatsApp stickers (≤100 KB WebP), ≤6s GIFs, and Telegram, Discord, Signal & Slack emojis offline with zero uploads or watermarks.",
+    "howToSteps": [
+      "Drop 1–30 PNG cutouts or photos (or pick a short video clip for animated GIF/WebP).",
+      "Choose your target chat platform, adjust the die-cut white outline (8 px recommended) and preview on Dark & Light chat themes.",
+      "Export an exact-KB WebP/PNG, multi-platform ZIP, .wastickers pack, or add directly to WhatsApp on Android."
+    ]
+  },
+  {
+    "slug": "telegram-sticker-maker",
+    "category": "image",
+    "h1": "Free Offline Telegram 512×512 Sticker & 100×100 Custom Emoji Maker",
+    "description": "Create 512×512 static/animated Telegram stickers (≤512 KB WebP) & 100×100 custom emojis (≤64 KB) 100% locally with zero server uploads.",
+    "howToSteps": [
+      "Drop PNG cutouts or photos into Sticker, Emote & GIF Studio.",
+      "Select Telegram (512×512 · ≤512 KB) or Telegram Emoji (100×100 · ≤64 KB) and adjust the die-cut outline.",
+      "Preview on Dark & Light backdrops and export crisp, watermark-free WebP assets ready for @Stickers."
+    ]
+  },
+  {
+    "slug": "discord-emote-maker",
+    "category": "image",
+    "h1": "Free Offline Discord 128×128 Server Emote & 320×320 Sticker Resizer",
+    "description": "Resize transparent server emotes to 128×128 (≤256 KB PNG/GIF) & Discord stickers to 320×320 (≤512 KB) offline with crisp die-cut borders.",
+    "howToSteps": [
+      "Drop PNG cutouts, artwork, or avatar photos into Sticker, Emote & GIF Studio.",
+      "Choose Discord Emote (128×128 · ≤256 KB) or Discord Sticker (320×320 · ≤512 KB).",
+      "Inspect dark-mode chat contrast in Live Preview and save exact-KB assets."
+    ]
+  },
+  {
+    "slug": "whatsapp-gif-maker",
+    "category": "image",
+    "h1": "Free Offline WhatsApp ≤6s Chat GIF & 512×512 Animated Sticker Maker",
+    "description": "Turn short video clips or image frames into looping ≤6s WhatsApp chat GIFs & 512×512 animated WebP stickers (≤500 KB) offline with zero uploads.",
+    "howToSteps": [
+      "Switch to GIF & Animated mode and pick a short MP4/WebM clip or 2+ image frames.",
+      "Trim duration (≤6s for WhatsApp GIF, ≤10s for Animated Sticker) and set FPS (4–20).",
+      "Export a pure looping GIF89a or calibrated 512×512 Animated WebP with zero watermarks."
     ]
   }
 ]

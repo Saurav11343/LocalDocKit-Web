@@ -1,4 +1,4 @@
-name: Daily Social Autopilot (Instagram & LinkedIn)
+name: Daily Social Autopilot (Multi-Platform Free Reach)
 
 on:
   schedule:
@@ -26,14 +26,21 @@ on:
         default: ''
         type: string
       platform:
-        description: 'Target platforms'
+        description: 'Target platforms (all runs every configured channel)'
         required: false
-        default: 'both'
+        default: 'all'
         type: choice
         options:
+          - all
           - both
           - instagram
           - linkedin
+          - bluesky
+          - mastodon
+          - telegram
+          - devto
+          - hashnode
+          - discord
       dry_run:
         description: 'Generate image & preview copy without publishing live'
         required: false
@@ -56,10 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4
         with:
           node-version: '22'
 
@@ -70,7 +77,7 @@ jobs:
           npm install --no-save @playwright/test
           npx playwright install chromium --with-deps
 
-      - name: Generate daily 1080x1350 image & platform copy
+      - name: Generate daily 1080x1350 image & multi-platform copy
         id: gen
         working-directory: social
         run: |
@@ -111,7 +118,7 @@ jobs:
             sleep 3
           done
 
-      - name: Publish to Instagram & LinkedIn
+      - name: Publish across all configured free social & backlink channels
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -121,27 +128,43 @@ jobs:
           LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
           LINKEDIN_TOKEN_ISSUED_AT: ${{ vars.LINKEDIN_TOKEN_ISSUED_AT }}
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ vars.MASTODON_INSTANCE || secrets.MASTODON_INSTANCE || 'https://mastodon.social' }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          PLATFORM="${{ github.event.inputs.platform || 'both' }}"
+          PLATFORM="${{ github.event.inputs.platform || 'all' }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
           IMAGE_URL="${{ steps.cdn.outputs.image_url }}"
           if [ "${DRY_RUN}" = "true" ]; then
             node social/publish-social.mjs --meta=social/out/post.json --platform="${PLATFORM}" --dry-run=true
           else
             REQ_CFG="false"
-            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${PLATFORM}" = "instagram" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${PLATFORM}" != "all" ] && [ "${PLATFORM}" != "both" ]; then
               REQ_CFG="true"
             fi
             node social/publish-social.mjs --meta=social/out/post.json --image-url="${IMAGE_URL}" --platform="${PLATFORM}" --require-configured="${REQ_CFG}"
           fi
           {
-            echo "### Daily Social Autopilot Run"
+            echo "### Daily Multi-Platform Autopilot Run"
             echo "- **Generated Image:** \`${{ steps.gen.outputs.image_filename }}\`"
             if [ -n "${IMAGE_URL}" ]; then
               echo "- **CDN Image URL:** ${IMAGE_URL}"
             fi
-            echo "- **Instagram Secret Configured:** $([ -n \"$IG_ACCESS_TOKEN\" ] && echo 'Yes' || echo 'No (add IG_ACCESS_TOKEN in Repo Secrets)')"
-            echo "- **LinkedIn Secret Configured:** $([ -n \"$LINKEDIN_ACCESS_TOKEN\" ] && echo 'Yes' || echo 'No (optional)')"
+            echo "- **Instagram (`IG_ACCESS_TOKEN`):** $([ -n \"$IG_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **LinkedIn (`LINKEDIN_ACCESS_TOKEN`):** $([ -n \"$LINKEDIN_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Bluesky (`BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`):** $([ -n \"$BLUESKY_APP_PASSWORD\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Mastodon (`MASTODON_ACCESS_TOKEN`):** $([ -n \"$MASTODON_ACCESS_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Telegram (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`):** $([ -n \"$TELEGRAM_BOT_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Dev.to Backlink Articles (`DEVTO_API_KEY`):** $([ -n \"$DEVTO_API_KEY\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Hashnode Backlink Articles (`HASHNODE_TOKEN` + `HASHNODE_PUBLICATION_ID`):** $([ -n \"$HASHNODE_TOKEN\" ] && echo 'Configured' || echo 'Pending secret')"
+            echo "- **Discord Webhook (`DISCORD_WEBHOOK_URL`):** $([ -n \"$DISCORD_WEBHOOK_URL\" ] && echo 'Configured' || echo 'Pending secret')"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open issue alert if LinkedIn 60-day token nears expiration
@@ -168,7 +191,7 @@ jobs:
           fi
 
       - name: Upload generated image & post metadata artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: daily-social-post-slot-${{ github.event.inputs.slot || 'auto' }}
           path: social/out/
