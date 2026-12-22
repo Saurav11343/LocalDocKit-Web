@@ -4,6 +4,8 @@ Run **78 offline workflows** inside browser RAM or on Android — zero files upl
 
 - **Live Web & PWA Studio:** [https://localdockit.com](https://localdockit.com/)
 - **Security & CISO Architecture Brief (PDF):** [https://localdockit.com/security](https://localdockit.com/security) · [1-Page CISO Brief PDF](trust/localdockit-ciso-zero-upload-brief.pdf)
+- **CycloneDX v1.5 SBOM & SHA-256 Checksums:** [CycloneDX SBOM](trust/localdockit-sbom.cdx.json) · [SHA256SUMS](trust/SHA256SUMS-compliance.txt)
+- **Seat-Savings & Zero-Upload ROI Calculator:** [https://localdockit.com/roi-calculator](https://localdockit.com/roi-calculator)
 - **90-Second F12 Network + Airplane Mode Proof:** [Watch Demo Video (.webm)](trust/localdockit-zero-upload-90s-proof.webm)
 - **MIT Playwright Zero-Upload Verifier:** See [`verifier/`](verifier/README.md) (`cd verifier && npm install && npm run verify`)
 - **Android App & Direct APK:** [https://localdockit.com/LocalDocKit.apk](https://localdockit.com/LocalDocKit.apk)

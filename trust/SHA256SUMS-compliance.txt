@@ -1,0 +1,3 @@
+a80d9d0083d805ac28e4e14cdb0522f36a49a9da68d336f400d7993d56d8b0bb  localdockit-ciso-zero-upload-brief.pdf
+5fa6e84f58a351bd9f29e2613e6885ed7037a1b1ec63c5f2465861b944b8a086  localdockit-zero-upload-90s-proof.webm
+a74cc02b89b42ef241d5b254924f602691e8751192739fc4d5c7e5fd08f53ee4  localdockit-sbom.cdx.json
